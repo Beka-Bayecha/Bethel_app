@@ -38,6 +38,7 @@ class MoreScreen extends ConsumerWidget {
             icon: Icons.wb_sunny_outlined,
             title: l10n.dailyDevotion,
             subtitle: l10n.dailyDevotionDescription,
+            onTap: () => context.push('/devotion'),
           ),
           _MenuTile(
             icon: Icons.school_outlined,
@@ -53,6 +54,7 @@ class MoreScreen extends ConsumerWidget {
             icon: Icons.calendar_month_outlined,
             title: l10n.readingPlans,
             subtitle: l10n.readingPlansDescription,
+            onTap: () => context.push('/growth'),
           ),
           _MenuTile(
             icon: Icons.church_outlined,

@@ -1,11 +1,12 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/providers/supabase_client_provider.dart';
 import '../../data/models/growth_data.dart';
 import '../../data/repositories/growth_repository.dart';
 
-final growthRepositoryProvider = Provider<GrowthRepository>(
-  (ref) => GrowthRepository(),
-);
+final growthRepositoryProvider = Provider<GrowthRepository>((ref) {
+  return GrowthRepository(supabaseClient: ref.watch(supabaseClientProvider));
+});
 
 final growthProvider = AsyncNotifierProvider<GrowthController, GrowthData>(
   GrowthController.new,
@@ -187,9 +188,23 @@ class GrowthController extends AsyncNotifier<GrowthData> {
     await _save(data.copyWith(days: days));
   }
 
+  Future<void> retrySync() async {
+    final data = state.requireValue;
+    await _save(data);
+  }
+
   Future<void> _save(GrowthData data) async {
-    await _repository.save(data);
-    state = AsyncData(data);
+    try {
+      await _repository.save(data);
+      state = AsyncData(data.copyWith(syncPending: false, syncError: ''));
+    } on GrowthRepositoryException catch (error) {
+      if (error.locallySaved) {
+        state = AsyncData(
+          data.copyWith(syncPending: true, syncError: error.toString()),
+        );
+      }
+      rethrow;
+    }
   }
 
   GrowthData _updatePlan(

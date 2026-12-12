@@ -30,6 +30,8 @@ class GrowthScreen extends ConsumerWidget {
               mainAxisSize: MainAxisSize.min,
               children: [
                 Text(l10n.growthLoadError, textAlign: TextAlign.center),
+                if (error is GrowthRepositoryException)
+                  Text(error.cause.toString(), textAlign: TextAlign.center),
                 const SizedBox(height: 12),
                 OutlinedButton(
                   onPressed: () => ref.invalidate(growthProvider),
@@ -62,6 +64,25 @@ class _GrowthContent extends ConsumerWidget {
             title: Text(l10n.growthPrivacyNotice),
           ),
         ),
+        if (data.syncPending) ...[
+          const SizedBox(height: 8),
+          Card(
+            child: ListTile(
+              leading: const Icon(Icons.sync_problem_outlined),
+              title: Text(l10n.growthSyncPending),
+              subtitle: data.syncError == null || data.syncError!.isEmpty
+                  ? null
+                  : Text(data.syncError!),
+              trailing: TextButton(
+                onPressed: () => _runAction(
+                  context,
+                  () => ref.read(growthProvider.notifier).retrySync(),
+                ),
+                child: Text(l10n.retrySync),
+              ),
+            ),
+          ),
+        ],
         const SizedBox(height: 16),
         _sectionTitle(context, l10n.todaysRhythms),
         for (final activity in GrowthActivity.values)
@@ -498,10 +519,17 @@ class _GrowthContent extends ConsumerWidget {
   ) async {
     try {
       await action();
-    } on GrowthRepositoryException {
+    } on GrowthRepositoryException catch (error) {
       if (!context.mounted) return;
-      ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text(l10n.growthStorageError)));
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            error.locallySaved
+                ? l10n.growthSyncPending
+                : l10n.growthStorageError,
+          ),
+        ),
+      );
     }
   }
 }

@@ -175,6 +175,13 @@ class AppLocalizationsOm extends AppLocalizations {
       'Jijjiirama kee olkaa\'uun hin danda\'amne. Irra deebi\'ii yaali.';
 
   @override
+  String get growthSyncPending =>
+      'Bilbila kana irratti kuufameera; gara duumessaatti wal-simsiisuun eegaa jira.';
+
+  @override
+  String get retrySync => 'Wal-simsiisuu irra deebi\'i';
+
+  @override
   String get growthProgressNotice =>
       'Galmeen kun wanta ati galmeessuu filatte qofa agarsiisa; qabxii ykn safartuu bilchina hafuuraa miti.';
 
@@ -308,6 +315,40 @@ class AppLocalizationsOm extends AppLocalizations {
   @override
   String get dailyDevotionDescription =>
       'Yaadannoo, Caaffata Qulqullaa\'oo, hojii irra oolchuu fi kadhannaa';
+
+  @override
+  String get devotionScripture => 'Wabii Caaffata Qulqullaa\'oo';
+
+  @override
+  String get devotionReflection => 'Xiinxala';
+
+  @override
+  String get practicalApplication => 'Hojii irra oolmaa';
+
+  @override
+  String get reflectionQuestions => 'Gaaffilee xiinxalaa';
+
+  @override
+  String get yourReflection => 'Xiinxala dhuunfaa kee';
+
+  @override
+  String get saveReflection => 'Xiinxala olkaa\'i';
+
+  @override
+  String get reflectionSaved => 'Xiinxalli olkaa\'ameera';
+
+  @override
+  String get saveForLater => 'Boodaaf olkaa\'i';
+
+  @override
+  String get savedForLater => 'Boodaaf olkaa\'ameera';
+
+  @override
+  String get removeSaved => 'Wanta olkaa\'ame keessaa haqi';
+
+  @override
+  String get noDevotionalAvailable =>
+      'Afaan kanaaf hanga ammaatti yaadannoon guyyaa hin maxxanfamne.';
 
   @override
   String get bibleStudy => 'Qo\'annoo Macaafa Qulqulluu';

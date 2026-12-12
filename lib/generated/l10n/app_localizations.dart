@@ -400,6 +400,18 @@ abstract class AppLocalizations {
   /// **'Your changes could not be saved. Please try again.'**
   String get growthStorageError;
 
+  /// No description provided for @growthSyncPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved on this device; cloud sync is pending.'**
+  String get growthSyncPending;
+
+  /// No description provided for @retrySync.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry sync'**
+  String get retrySync;
+
   /// No description provided for @growthProgressNotice.
   ///
   /// In en, this message translates to:
@@ -645,6 +657,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Reflection, Scripture, application, and prayer'**
   String get dailyDevotionDescription;
+
+  /// No description provided for @devotionScripture.
+  ///
+  /// In en, this message translates to:
+  /// **'Scripture reference'**
+  String get devotionScripture;
+
+  /// No description provided for @devotionReflection.
+  ///
+  /// In en, this message translates to:
+  /// **'Reflection'**
+  String get devotionReflection;
+
+  /// No description provided for @practicalApplication.
+  ///
+  /// In en, this message translates to:
+  /// **'Practical application'**
+  String get practicalApplication;
+
+  /// No description provided for @reflectionQuestions.
+  ///
+  /// In en, this message translates to:
+  /// **'Questions for reflection'**
+  String get reflectionQuestions;
+
+  /// No description provided for @yourReflection.
+  ///
+  /// In en, this message translates to:
+  /// **'Your personal reflection'**
+  String get yourReflection;
+
+  /// No description provided for @saveReflection.
+  ///
+  /// In en, this message translates to:
+  /// **'Save reflection'**
+  String get saveReflection;
+
+  /// No description provided for @reflectionSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Reflection saved'**
+  String get reflectionSaved;
+
+  /// No description provided for @saveForLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Save for later'**
+  String get saveForLater;
+
+  /// No description provided for @savedForLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved for later'**
+  String get savedForLater;
+
+  /// No description provided for @removeSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove saved devotional'**
+  String get removeSaved;
+
+  /// No description provided for @noDevotionalAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'No devotional has been published for this language yet.'**
+  String get noDevotionalAvailable;
 
   /// No description provided for @bibleStudy.
   ///

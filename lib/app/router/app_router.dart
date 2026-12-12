@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../features/community/presentation/community_screen.dart';
 import '../../features/bible/presentation/bible_screen.dart';
+import '../../features/devotion/presentation/screens/daily_devotion_screen.dart';
 import '../../features/growth/presentation/screens/growth_screen.dart';
 import '../../features/home/presentation/home_screen.dart';
 import '../../features/more/presentation/more_screen.dart';
@@ -70,6 +71,10 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/growth',
         builder: (context, state) => const GrowthScreen(),
+      ),
+      GoRoute(
+        path: '/devotion',
+        builder: (context, state) => const DailyDevotionScreen(),
       ),
     ],
   );

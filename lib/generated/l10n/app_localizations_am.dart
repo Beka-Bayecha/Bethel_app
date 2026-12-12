@@ -171,6 +171,13 @@ class AppLocalizationsAm extends AppLocalizations {
   String get growthStorageError => 'ለውጦችዎን ማስቀመጥ አልተቻለም። እንደገና ይሞክሩ።';
 
   @override
+  String get growthSyncPending =>
+      'በዚህ መሣሪያ ላይ ተቀምጧል፤ ወደ ደመና ማመሳሰል በመጠባበቅ ላይ ነው።';
+
+  @override
+  String get retrySync => 'እንደገና አመሳስል';
+
+  @override
   String get growthProgressNotice =>
       'እነዚህ ማስታወሻዎች የመረጡትን መዝግብ ብቻ ያሳያሉ፤ የመንፈሳዊ ብስለት ውጤት ወይም መለኪያ አይደሉም።';
 
@@ -295,6 +302,39 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get dailyDevotionDescription => 'ማሰላሰል፣ ቅዱስ ቃል፣ ተግባራዊ አተገባበርና ጸሎት';
+
+  @override
+  String get devotionScripture => 'የቅዱስ ቃል ማጣቀሻ';
+
+  @override
+  String get devotionReflection => 'ማሰላሰል';
+
+  @override
+  String get practicalApplication => 'ተግባራዊ አተገባበር';
+
+  @override
+  String get reflectionQuestions => 'የማሰላሰል ጥያቄዎች';
+
+  @override
+  String get yourReflection => 'የግል ማሰላሰልዎ';
+
+  @override
+  String get saveReflection => 'ማሰላሰሉን አስቀምጥ';
+
+  @override
+  String get reflectionSaved => 'ማሰላሰሉ ተቀምጧል';
+
+  @override
+  String get saveForLater => 'ለበኋላ አስቀምጥ';
+
+  @override
+  String get savedForLater => 'ለበኋላ ተቀምጧል';
+
+  @override
+  String get removeSaved => 'ከተቀመጡት አስወግድ';
+
+  @override
+  String get noDevotionalAvailable => 'ለዚህ ቋንቋ ገና የዕለት አምልኮ አልታተመም።';
 
   @override
   String get bibleStudy => 'የመጽሐፍ ቅዱስ ጥናት';

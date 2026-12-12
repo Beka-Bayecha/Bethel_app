@@ -174,6 +174,13 @@ class AppLocalizationsEn extends AppLocalizations {
       'Your changes could not be saved. Please try again.';
 
   @override
+  String get growthSyncPending =>
+      'Saved on this device; cloud sync is pending.';
+
+  @override
+  String get retrySync => 'Retry sync';
+
+  @override
   String get growthProgressNotice =>
       'These notes reflect what you choose to record; they are not a score or measure of spiritual maturity.';
 
@@ -305,6 +312,40 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get dailyDevotionDescription =>
       'Reflection, Scripture, application, and prayer';
+
+  @override
+  String get devotionScripture => 'Scripture reference';
+
+  @override
+  String get devotionReflection => 'Reflection';
+
+  @override
+  String get practicalApplication => 'Practical application';
+
+  @override
+  String get reflectionQuestions => 'Questions for reflection';
+
+  @override
+  String get yourReflection => 'Your personal reflection';
+
+  @override
+  String get saveReflection => 'Save reflection';
+
+  @override
+  String get reflectionSaved => 'Reflection saved';
+
+  @override
+  String get saveForLater => 'Save for later';
+
+  @override
+  String get savedForLater => 'Saved for later';
+
+  @override
+  String get removeSaved => 'Remove saved devotional';
+
+  @override
+  String get noDevotionalAvailable =>
+      'No devotional has been published for this language yet.';
 
   @override
   String get bibleStudy => 'Bible Study';

@@ -170,6 +170,8 @@ class GrowthData {
     required List<GrowthJournalEntry> journalEntries,
     List<GrowthReadingPlan> readingPlans = const [],
     required List<GrowthDay> days,
+    this.syncPending = false,
+    this.syncError,
   }) : goals = List.unmodifiable(goals),
        journalEntries = List.unmodifiable(journalEntries),
        readingPlans = List.unmodifiable(readingPlans),
@@ -188,18 +190,24 @@ class GrowthData {
   final List<GrowthJournalEntry> journalEntries;
   final List<GrowthReadingPlan> readingPlans;
   final List<GrowthDay> days;
+  final bool syncPending;
+  final String? syncError;
 
   GrowthData copyWith({
     List<GrowthGoal>? goals,
     List<GrowthJournalEntry>? journalEntries,
     List<GrowthReadingPlan>? readingPlans,
     List<GrowthDay>? days,
+    bool? syncPending,
+    String? syncError,
   }) {
     return GrowthData(
       goals: goals ?? this.goals,
       journalEntries: journalEntries ?? this.journalEntries,
       readingPlans: readingPlans ?? this.readingPlans,
       days: days ?? this.days,
+      syncPending: syncPending ?? this.syncPending,
+      syncError: syncError ?? this.syncError,
     );
   }
 
