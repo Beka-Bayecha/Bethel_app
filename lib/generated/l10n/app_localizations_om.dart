@@ -72,7 +72,7 @@ class AppLocalizationsOm extends AppLocalizations {
 
   @override
   String get growthPrivacyNotice =>
-      'Galmeen guddinaa fi galmoonni kee bilbila kana irratti qofa kuufamu.';
+      'Galmeen guddina kee herrega keessummaa kee keessatti dhuunfaa dha. Wal-simsiisuun yoo hin danda\'amne jijjiiramoonni bilbila kana irratti turu.';
 
   @override
   String get todaysRhythms => 'Amaloota har\'aa';
@@ -383,15 +383,85 @@ class AppLocalizationsOm extends AppLocalizations {
   String get aiDescription => 'Walitti hidhiinsa AI hayyamame barbaada';
 
   @override
+  String get aiWelcome =>
+      'Waa\'ee Caaffata Qulqullaa\'oo, amantii ykn jireenya Kiristaanaa gaafadhu.';
+
+  @override
+  String get aiDisclaimer =>
+      'Deebiin AI dogoggora qabaachuu danda\'a. Caaffata Qulqullaa\'oo mirkaneeffadhu; gorsa dhuunfaafis tiksee amanamaa mariisis.';
+
+  @override
+  String get aiMessageHint => 'Gaaffii kee barreessi';
+
+  @override
+  String get sendMessage => 'Ergaa ergi';
+
+  @override
+  String get aiSetupRequired =>
+      'BETHEL AI ammallee sarvarii irratti hin qindaa\'in.';
+
+  @override
+  String get aiRequestFailed =>
+      'Deebii argachuun hin danda\'amne. Gaaffiin kee irra deebi\'ee yaaluuf as jira.';
+
+  @override
   String get bookmarksNotes => 'Mallattoolee fi yaadannoo';
 
   @override
   String get personalStudyTools => 'Meeshaalee qo\'annoo dhuunfaa';
 
   @override
+  String get noBookmarksOrNotes =>
+      'Yaadannoowwan dhuunfaa fi yaadachiisawwan kuufaman asitti ni mul\'atu.';
+
+  @override
+  String get churchesTab => 'Manni amantii';
+
+  @override
+  String get eventsTab => 'Sagantaalee';
+
+  @override
+  String get searchChurchesByCity => 'Mana amantii magaalaan barbaadi';
+
+  @override
+  String get searchEvents => 'Sagantaalee, mana amantii ykn magaalota barbaadi';
+
+  @override
+  String get clearSearch => 'Barbaacha qulqulleessi';
+
+  @override
+  String get noChurchesFound =>
+      'Magaalaa kana keessatti mana amantii maxxanfame hin argamne.';
+
+  @override
+  String get noEventsFound => 'Ammaaf sagantaan dhufu hin jiru.';
+
+  @override
+  String get noLearningContent =>
+      'Barnoonni amma iyyuu asitti hin maxxanfamne.';
+
+  @override
+  String get lessonNotFound => 'Barnoonni kun hin jiru.';
+
+  @override
+  String get studyNotes => 'Yaadannoo qo\'annoo kee';
+
+  @override
+  String get saveStudyNotes => 'Yaadannoo olkaa\'i';
+
+  @override
+  String get studyNotesSaved => 'Yaadannoon olkaa\'ameera';
+
+  @override
+  String get lessonCompleted => 'Barnoonni xumurameera';
+
+  @override
+  String get markLessonComplete => 'Barnoota xumurame jedhii mallattoo godhi';
+
+  @override
   String get guestMode => 'Haala keessummaa';
 
   @override
   String get guestDescription =>
-      'Akkaawuntii malee fayyadami. Yaadannoo fi qindaa\'inni naannoo kun bilbila kana irratti ni turu.';
+      'Daataan keessummaa seensa maqaa hin qabne fayyadama. Galmee wal-simsiifame argachuuf app kana hin haqin; bifa fi afaan bilbila kana irratti kuufamu.';
 }

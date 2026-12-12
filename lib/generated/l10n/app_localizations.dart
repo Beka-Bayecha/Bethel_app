@@ -223,7 +223,7 @@ abstract class AppLocalizations {
   /// No description provided for @growthPrivacyNotice.
   ///
   /// In en, this message translates to:
-  /// **'Your growth journal and goals are stored only on this device.'**
+  /// **'Your growth journal is private to your guest account. Changes stay on this device while cloud sync is unavailable.'**
   String get growthPrivacyNotice;
 
   /// No description provided for @todaysRhythms.
@@ -784,6 +784,42 @@ abstract class AppLocalizations {
   /// **'Requires an approved AI integration'**
   String get aiDescription;
 
+  /// No description provided for @aiWelcome.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask about Scripture, faith, or Christian living.'**
+  String get aiWelcome;
+
+  /// No description provided for @aiDisclaimer.
+  ///
+  /// In en, this message translates to:
+  /// **'AI responses can be mistaken. Check Scripture and speak with a trusted pastor for personal guidance.'**
+  String get aiDisclaimer;
+
+  /// No description provided for @aiMessageHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Write your question'**
+  String get aiMessageHint;
+
+  /// No description provided for @sendMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Send message'**
+  String get sendMessage;
+
+  /// No description provided for @aiSetupRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'BETHEL AI is not configured on the server yet.'**
+  String get aiSetupRequired;
+
+  /// No description provided for @aiRequestFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not get a response. Your question is still here to retry.'**
+  String get aiRequestFailed;
+
   /// No description provided for @bookmarksNotes.
   ///
   /// In en, this message translates to:
@@ -796,6 +832,96 @@ abstract class AppLocalizations {
   /// **'Personal study tools'**
   String get personalStudyTools;
 
+  /// No description provided for @noBookmarksOrNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved devotionals and personal notes will appear here.'**
+  String get noBookmarksOrNotes;
+
+  /// No description provided for @churchesTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Churches'**
+  String get churchesTab;
+
+  /// No description provided for @eventsTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Events'**
+  String get eventsTab;
+
+  /// No description provided for @searchChurchesByCity.
+  ///
+  /// In en, this message translates to:
+  /// **'Search churches by city'**
+  String get searchChurchesByCity;
+
+  /// No description provided for @searchEvents.
+  ///
+  /// In en, this message translates to:
+  /// **'Search events, churches, or cities'**
+  String get searchEvents;
+
+  /// No description provided for @clearSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search'**
+  String get clearSearch;
+
+  /// No description provided for @noChurchesFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No published churches match this city yet.'**
+  String get noChurchesFound;
+
+  /// No description provided for @noEventsFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No upcoming events are available yet.'**
+  String get noEventsFound;
+
+  /// No description provided for @noLearningContent.
+  ///
+  /// In en, this message translates to:
+  /// **'No lessons have been published here yet.'**
+  String get noLearningContent;
+
+  /// No description provided for @lessonNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'This lesson is unavailable.'**
+  String get lessonNotFound;
+
+  /// No description provided for @studyNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Your study notes'**
+  String get studyNotes;
+
+  /// No description provided for @saveStudyNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Save notes'**
+  String get saveStudyNotes;
+
+  /// No description provided for @studyNotesSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes saved'**
+  String get studyNotesSaved;
+
+  /// No description provided for @lessonCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Lesson completed'**
+  String get lessonCompleted;
+
+  /// No description provided for @markLessonComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark lesson complete'**
+  String get markLessonComplete;
+
   /// No description provided for @guestMode.
   ///
   /// In en, this message translates to:
@@ -805,7 +931,7 @@ abstract class AppLocalizations {
   /// No description provided for @guestDescription.
   ///
   /// In en, this message translates to:
-  /// **'Explore without an account. Local-only notes and settings are preserved on this device.'**
+  /// **'Guest data uses an anonymous session. Keep this app installed to retain access to synced records; appearance and language settings stay on this device.'**
   String get guestDescription;
 }
 

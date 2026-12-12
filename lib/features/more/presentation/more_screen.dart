@@ -44,32 +44,37 @@ class MoreScreen extends ConsumerWidget {
             icon: Icons.school_outlined,
             title: l10n.bibleStudy,
             subtitle: l10n.bibleStudyDescription,
+            onTap: () => context.push('/learning/bible_study'),
           ),
           _MenuTile(
             icon: Icons.volunteer_activism_outlined,
             title: l10n.christianLiving,
             subtitle: l10n.christianLivingDescription,
+            onTap: () => context.push('/learning/christian_living'),
           ),
           _MenuTile(
             icon: Icons.calendar_month_outlined,
             title: l10n.readingPlans,
             subtitle: l10n.readingPlansDescription,
-            onTap: () => context.push('/growth'),
+            onTap: () => context.push('/reading-plans'),
           ),
           _MenuTile(
             icon: Icons.church_outlined,
             title: l10n.churchEvents,
             subtitle: l10n.churchEventsDescription,
+            onTap: () => context.push('/churches'),
           ),
           _MenuTile(
             icon: Icons.auto_awesome_outlined,
             title: l10n.bethelAi,
             subtitle: l10n.aiDescription,
+            onTap: () => context.push('/ai'),
           ),
           _MenuTile(
             icon: Icons.bookmarks_outlined,
             title: l10n.bookmarksNotes,
             subtitle: l10n.personalStudyTools,
+            onTap: () => context.push('/bookmarks'),
           ),
           const SizedBox(height: 18),
           Text(
@@ -144,6 +149,21 @@ class MoreScreen extends ConsumerWidget {
               leading: const Icon(Icons.person_outline),
               title: Text(l10n.guestMode),
               subtitle: Text(l10n.guestDescription),
+              trailing: const Icon(Icons.info_outline_rounded),
+              onTap: () => showDialog<void>(
+                context: context,
+                builder: (context) => AlertDialog(
+                  icon: const Icon(Icons.person_outline_rounded),
+                  title: Text(l10n.guestMode),
+                  content: Text(l10n.guestDescription),
+                  actions: [
+                    TextButton(
+                      onPressed: () => Navigator.pop(context),
+                      child: Text(l10n.cancel),
+                    ),
+                  ],
+                ),
+              ),
             ),
           ),
         ],

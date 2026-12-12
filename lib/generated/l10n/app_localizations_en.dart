@@ -72,7 +72,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get growthPrivacyNotice =>
-      'Your growth journal and goals are stored only on this device.';
+      'Your growth journal is private to your guest account. Changes stay on this device while cloud sync is unavailable.';
 
   @override
   String get todaysRhythms => 'Today\'s rhythms';
@@ -378,15 +378,82 @@ class AppLocalizationsEn extends AppLocalizations {
   String get aiDescription => 'Requires an approved AI integration';
 
   @override
+  String get aiWelcome => 'Ask about Scripture, faith, or Christian living.';
+
+  @override
+  String get aiDisclaimer =>
+      'AI responses can be mistaken. Check Scripture and speak with a trusted pastor for personal guidance.';
+
+  @override
+  String get aiMessageHint => 'Write your question';
+
+  @override
+  String get sendMessage => 'Send message';
+
+  @override
+  String get aiSetupRequired =>
+      'BETHEL AI is not configured on the server yet.';
+
+  @override
+  String get aiRequestFailed =>
+      'Could not get a response. Your question is still here to retry.';
+
+  @override
   String get bookmarksNotes => 'Bookmarks & Notes';
 
   @override
   String get personalStudyTools => 'Personal study tools';
 
   @override
+  String get noBookmarksOrNotes =>
+      'Saved devotionals and personal notes will appear here.';
+
+  @override
+  String get churchesTab => 'Churches';
+
+  @override
+  String get eventsTab => 'Events';
+
+  @override
+  String get searchChurchesByCity => 'Search churches by city';
+
+  @override
+  String get searchEvents => 'Search events, churches, or cities';
+
+  @override
+  String get clearSearch => 'Clear search';
+
+  @override
+  String get noChurchesFound => 'No published churches match this city yet.';
+
+  @override
+  String get noEventsFound => 'No upcoming events are available yet.';
+
+  @override
+  String get noLearningContent => 'No lessons have been published here yet.';
+
+  @override
+  String get lessonNotFound => 'This lesson is unavailable.';
+
+  @override
+  String get studyNotes => 'Your study notes';
+
+  @override
+  String get saveStudyNotes => 'Save notes';
+
+  @override
+  String get studyNotesSaved => 'Notes saved';
+
+  @override
+  String get lessonCompleted => 'Lesson completed';
+
+  @override
+  String get markLessonComplete => 'Mark lesson complete';
+
+  @override
   String get guestMode => 'Guest mode';
 
   @override
   String get guestDescription =>
-      'Explore without an account. Local-only notes and settings are preserved on this device.';
+      'Guest data uses an anonymous session. Keep this app installed to retain access to synced records; appearance and language settings stay on this device.';
 }

@@ -71,7 +71,8 @@ class AppLocalizationsAm extends AppLocalizations {
   String get growthSubtitle => 'በራስዎ ፍጥነት ያድጉ';
 
   @override
-  String get growthPrivacyNotice => 'የእድገት ማስታወሻዎና ግቦችዎ በዚህ መሣሪያ ላይ ብቻ ይቀመጣሉ።';
+  String get growthPrivacyNotice =>
+      'የእድገት ማስታወሻዎ ለእንግዳ መለያዎ የግል ነው። ደመና ማመሳሰል ካልተቻለ ለውጦቹ በዚህ መሣሪያ ላይ ይቆያሉ።';
 
   @override
   String get todaysRhythms => 'የዛሬ መንፈሳዊ ልምዶች';
@@ -367,15 +368,79 @@ class AppLocalizationsAm extends AppLocalizations {
   String get aiDescription => 'የተፈቀደ የAI ግንኙነት ያስፈልጋል';
 
   @override
+  String get aiWelcome => 'ስለ ቅዱስ ቃል፣ እምነት ወይም ክርስቲያናዊ ኑሮ ይጠይቁ።';
+
+  @override
+  String get aiDisclaimer =>
+      'የAI ምላሾች ሊሳሳቱ ይችላሉ። ቅዱስ ቃሉን ያረጋግጡ፤ ለግል መመሪያም የሚታመኑትን መጋቢ ያማክሩ።';
+
+  @override
+  String get aiMessageHint => 'ጥያቄዎን ይጻፉ';
+
+  @override
+  String get sendMessage => 'መልእክቱን ላክ';
+
+  @override
+  String get aiSetupRequired => 'BETHEL AI በአገልጋዩ ላይ ገና አልተዘጋጀም።';
+
+  @override
+  String get aiRequestFailed => 'ምላሽ ማግኘት አልተቻለም። ጥያቄዎ እንደገና ለመላክ ተቀምጧል።';
+
+  @override
   String get bookmarksNotes => 'ዕልባቶችና ማስታወሻዎች';
 
   @override
   String get personalStudyTools => 'የግል የጥናት መሣሪያዎች';
 
   @override
+  String get noBookmarksOrNotes => 'ያስቀመጧቸው የዕለት አምልኮዎችና የግል ማስታወሻዎች እዚህ ይታያሉ።';
+
+  @override
+  String get churchesTab => 'ቤተ ክርስቲያናት';
+
+  @override
+  String get eventsTab => 'ዝግጅቶች';
+
+  @override
+  String get searchChurchesByCity => 'ቤተ ክርስቲያናትን በከተማ ፈልግ';
+
+  @override
+  String get searchEvents => 'ዝግጅቶችን፣ ቤተ ክርስቲያናትን ወይም ከተሞችን ፈልግ';
+
+  @override
+  String get clearSearch => 'ፍለጋን አጽዳ';
+
+  @override
+  String get noChurchesFound => 'በዚህ ከተማ የታተመ ቤተ ክርስቲያን አልተገኘም።';
+
+  @override
+  String get noEventsFound => 'የሚመጣ ዝግጅት ገና የለም።';
+
+  @override
+  String get noLearningContent => 'እዚህ ገና ትምህርቶች አልታተሙም።';
+
+  @override
+  String get lessonNotFound => 'ይህ ትምህርት አይገኝም።';
+
+  @override
+  String get studyNotes => 'የጥናት ማስታወሻዎችዎ';
+
+  @override
+  String get saveStudyNotes => 'ማስታወሻዎችን አስቀምጥ';
+
+  @override
+  String get studyNotesSaved => 'ማስታወሻዎቹ ተቀምጠዋል';
+
+  @override
+  String get lessonCompleted => 'ትምህርቱ ተጠናቋል';
+
+  @override
+  String get markLessonComplete => 'ትምህርቱን እንደተጠናቀቀ ምልክት አድርግ';
+
+  @override
   String get guestMode => 'የእንግዳ ሁነታ';
 
   @override
   String get guestDescription =>
-      'መለያ ሳይኖር ይጠቀሙ። በዚህ መሣሪያ ላይ የተቀመጡ ማስታወሻዎችና ቅንብሮች ይጠበቃሉ።';
+      'የእንግዳ ውሂብ ጊዜያዊ መለያ ይጠቀማል። የተመሳሰሉ መዝገቦችን ለማግኘት መተግበሪያውን አትሰርዙ፤ የገጽታና ቋንቋ ቅንብሮች በዚህ መሣሪያ ላይ ይቀመጣሉ።';
 }

@@ -8,7 +8,9 @@ import '../../data/repositories/growth_repository.dart';
 import '../providers/growth_provider.dart';
 
 class GrowthScreen extends ConsumerWidget {
-  const GrowthScreen({super.key});
+  const GrowthScreen({super.key, this.showReadingPlansOnly = false});
+
+  final bool showReadingPlansOnly;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -17,8 +19,10 @@ class GrowthScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: BethelAppBar(
-        title: l10n.spiritualGrowth,
-        subtitle: l10n.growthSubtitle,
+        title: showReadingPlansOnly ? l10n.readingPlans : l10n.spiritualGrowth,
+        subtitle: showReadingPlansOnly
+            ? l10n.readingPlansDescription
+            : l10n.growthSubtitle,
         showBackButton: true,
       ),
       body: growth.when(
@@ -41,20 +45,31 @@ class GrowthScreen extends ConsumerWidget {
             ),
           ),
         ),
-        data: (data) => _GrowthContent(data: data, l10n: l10n),
+        data: (data) => _GrowthContent(
+          data: data,
+          l10n: l10n,
+          showReadingPlansOnly: showReadingPlansOnly,
+        ),
       ),
     );
   }
 }
 
 class _GrowthContent extends ConsumerWidget {
-  const _GrowthContent({required this.data, required this.l10n});
+  const _GrowthContent({
+    required this.data,
+    required this.l10n,
+    required this.showReadingPlansOnly,
+  });
 
   final GrowthData data;
   final AppLocalizations l10n;
+  final bool showReadingPlansOnly;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    if (showReadingPlansOnly) return _readingPlansPage(context, ref);
+
     return ListView(
       padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
       children: [
@@ -147,6 +162,35 @@ class _GrowthContent extends ConsumerWidget {
           style: Theme.of(context).textTheme.bodySmall,
           textAlign: TextAlign.center,
         ),
+      ],
+    );
+  }
+
+  Widget _readingPlansPage(BuildContext context, WidgetRef ref) {
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(20, 12, 20, 28),
+      children: [
+        Card(
+          child: ListTile(
+            leading: const Icon(Icons.menu_book_outlined),
+            title: Text(l10n.readingPlanReferenceNotice),
+          ),
+        ),
+        const SizedBox(height: 16),
+        _sectionTitle(
+          context,
+          l10n.readingPlans,
+          action: TextButton.icon(
+            onPressed: () => _addReadingPlan(context, ref),
+            icon: const Icon(Icons.add),
+            label: Text(l10n.addReadingPlan),
+          ),
+        ),
+        if (data.readingPlans.isEmpty)
+          _emptyCard(l10n.noReadingPlansYet)
+        else
+          for (final plan in data.readingPlans)
+            _readingPlanTile(context, ref, plan),
       ],
     );
   }
