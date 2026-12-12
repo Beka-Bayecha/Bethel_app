@@ -13,7 +13,9 @@ The Stage 1 foundation includes:
 - Guest-first navigation
 - SharedPreferences local settings
 - Optional Supabase initialization
-- English, Amharic, and Afaan Oromo locale declarations
+- Generated English, Amharic, and Afaan Oromo resources (`lib/l10n`)
+- Persisted language selection and localized primary navigation
+- Guest Spiritual Growth journal with on-device goals, activity notes, and reflections
 
 ## Run
 
@@ -37,9 +39,12 @@ Never put a Supabase service-role key in this Flutter application.
 
 ## Current external setup
 
-The following still require licensed content or backend configuration:
+The Bible catalog is currently read from an external API; chapter reading,
+offline storage, and licensing verification are not complete. The following
+also require licensed content or backend configuration:
 
 - Bible translations and passage data
+- Cloud synchronization and notifications for guest growth data
 - Worship media
 - Supabase database tables and Row Level Security policies
 - Supabase authentication and profile synchronization

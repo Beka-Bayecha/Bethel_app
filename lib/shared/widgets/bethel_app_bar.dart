@@ -1,26 +1,40 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../generated/l10n/app_localizations.dart';
+
 class BethelAppBar extends StatelessWidget implements PreferredSizeWidget {
   const BethelAppBar({
     super.key,
     required this.title,
     this.subtitle,
+    this.showBackButton = false,
   });
 
   final String title;
   final String? subtitle;
+  final bool showBackButton;
 
   @override
   Size get preferredSize => const Size.fromHeight(68);
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+
     return Padding(
       padding: const EdgeInsets.fromLTRB(20, 8, 12, 8),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
+          if (showBackButton) ...[
+            IconButton(
+              tooltip: l10n.back,
+              onPressed: () => context.pop(),
+              icon: const Icon(Icons.arrow_back),
+            ),
+            const SizedBox(width: 4),
+          ],
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -28,20 +42,16 @@ class BethelAppBar extends StatelessWidget implements PreferredSizeWidget {
               children: [
                 Text(
                   title,
-                  style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                        fontWeight: FontWeight.w800,
-                      ),
+                  style: Theme.of(context).textTheme.titleLarge
+                      ?.copyWith(fontWeight: FontWeight.w800),
                 ),
                 if (subtitle != null)
-                  Text(
-                    subtitle!,
-                    style: Theme.of(context).textTheme.bodySmall,
-                  ),
+                  Text(subtitle!, style: Theme.of(context).textTheme.bodySmall),
               ],
             ),
           ),
           IconButton(
-            tooltip: 'More',
+            tooltip: l10n.more,
             onPressed: () => context.push('/more'),
             icon: const Icon(Icons.grid_view_rounded),
           ),

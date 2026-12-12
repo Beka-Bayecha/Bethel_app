@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../generated/l10n/app_localizations.dart';
 import '../../data/models/bible_book.dart';
 import '../../data/models/bible_translation.dart';
 
@@ -44,6 +45,8 @@ class _BibleBooksScreenState extends State<BibleBooksScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+
     return Scaffold(
       appBar: AppBar(title: Text(widget.translation.name)),
       body: FutureBuilder<List<BibleBook>>(
@@ -58,11 +61,11 @@ class _BibleBooksScreenState extends State<BibleBooksScreen> {
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  const Text('Unable to load Bible books'),
+                  Text(l10n.unableLoadBooks),
                   const SizedBox(height: 12),
                   ElevatedButton(
                     onPressed: _retryLoading,
-                    child: const Text('Try again'),
+                    child: Text(l10n.tryAgain),
                   ),
                 ],
               ),
@@ -72,7 +75,7 @@ class _BibleBooksScreenState extends State<BibleBooksScreen> {
           final books = snapshot.data ?? [];
 
           if (books.isEmpty) {
-            return const Center(child: Text('No books available'));
+            return Center(child: Text(l10n.noBooksAvailable));
           }
 
           return ListView.builder(

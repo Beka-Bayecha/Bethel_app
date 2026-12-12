@@ -1,0 +1,307 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Amharic (`am`).
+class AppLocalizationsAm extends AppLocalizations {
+  AppLocalizationsAm([String locale = 'am']) : super(locale);
+
+  @override
+  String get home => 'መነሻ';
+
+  @override
+  String get bible => 'መጽሐፍ ቅዱስ';
+
+  @override
+  String get prayer => 'ጸሎት';
+
+  @override
+  String get worship => 'አምልኮ';
+
+  @override
+  String get community => 'ማኅበረሰብ';
+
+  @override
+  String get more => 'ተጨማሪ';
+
+  @override
+  String get goodMorning => 'እንደምን አደሩ';
+
+  @override
+  String get tagline => 'በክርስቶስ ለማደግ የተዘጋጀ ቦታ';
+
+  @override
+  String get verseOfDay => 'የዕለቱ ጥቅስ';
+
+  @override
+  String get scriptureContentNotice =>
+      'የተፈቀደ የመጽሐፍ ቅዱስ ጽሑፍ ሲዘጋጅ የዕለቱ ጥቅስ ይታያል።';
+
+  @override
+  String get continueReading => 'ቀጥል';
+
+  @override
+  String get reading => 'ንባብ';
+
+  @override
+  String get yourPrayerRoom => 'የጸሎት ክፍልዎ';
+
+  @override
+  String get today => 'ዛሬ';
+
+  @override
+  String get dailyDevotion => 'የዕለት አምልኮ';
+
+  @override
+  String get devotionSubtitle => 'በማሰላሰልና በጸሎት ይጀምሩ';
+
+  @override
+  String get spiritualRhythm => 'የመንፈሳዊ እድገትዎ';
+
+  @override
+  String get rhythmSubtitle => 'የግል የእድገት ጉዞዎ';
+
+  @override
+  String get spiritualGrowth => 'መንፈሳዊ እድገት';
+
+  @override
+  String get growthSubtitle => 'በራስዎ ፍጥነት ያድጉ';
+
+  @override
+  String get growthPrivacyNotice => 'የእድገት ማስታወሻዎና ግቦችዎ በዚህ መሣሪያ ላይ ብቻ ይቀመጣሉ።';
+
+  @override
+  String get todaysRhythms => 'የዛሬ መንፈሳዊ ልምዶች';
+
+  @override
+  String get recentActivity => 'የቅርብ ጊዜ እንቅስቃሴ';
+
+  @override
+  String get noActivityRecorded => 'እስካሁን ምንም እንቅስቃሴ አልመዘገቡም።';
+
+  @override
+  String get scriptureReading => 'ቅዱስ ቃል ማንበብ';
+
+  @override
+  String get prayerTime => 'ጸሎት';
+
+  @override
+  String get learningTime => 'ትምህርት';
+
+  @override
+  String get personalGoals => 'የግል ግቦች';
+
+  @override
+  String get addGoal => 'ግብ ጨምር';
+
+  @override
+  String get goalTitle => 'ግብ';
+
+  @override
+  String get save => 'አስቀምጥ';
+
+  @override
+  String get cancel => 'ሰርዝ';
+
+  @override
+  String get goalCompleted => 'ተጠናቋል';
+
+  @override
+  String get noGoalsYet => 'ለመጀመር የግል ግብ ይጨምሩ።';
+
+  @override
+  String get reflectionJournal => 'የማሰላሰል ማስታወሻ';
+
+  @override
+  String get addReflection => 'ማሰላሰል ጨምር';
+
+  @override
+  String get writeReflection => 'ማሰላሰልዎን ይጻፉ';
+
+  @override
+  String get noReflectionsYet => 'ማሰላሰሎችዎ እዚህ ይታያሉ።';
+
+  @override
+  String get delete => 'ሰርዝ';
+
+  @override
+  String get confirmDelete => 'ይህ ንጥል ይሰረዝ?';
+
+  @override
+  String get growthLoadError => 'የእድገት መረጃዎን መጫን አልተቻለም።';
+
+  @override
+  String get growthStorageError => 'ለውጦችዎን ማስቀመጥ አልተቻለም። እንደገና ይሞክሩ።';
+
+  @override
+  String get growthProgressNotice =>
+      'እነዚህ ማስታወሻዎች የመረጡትን መዝግብ ብቻ ያሳያሉ፤ የመንፈሳዊ ብስለት ውጤት ወይም መለኪያ አይደሉም።';
+
+  @override
+  String get bibleSubtitle => 'ያንብቡና ያጥኑ';
+
+  @override
+  String get prayerSubtitle => 'ጸጥ ያለ የግል ቦታ';
+
+  @override
+  String get worshipSubtitle => 'ልብዎን ያዘጋጁ';
+
+  @override
+  String get communitySubtitle => 'በፍቅር ይገናኙ';
+
+  @override
+  String get back => 'ተመለስ';
+
+  @override
+  String get amharicSection => 'አማርኛ';
+
+  @override
+  String get privateByDefault => 'በመጀመሪያ የግል ነው';
+
+  @override
+  String get prayerPrivacyNotice =>
+      'ለማጋራት በግልጽ ካልመረጡ በስተቀር የጸሎት መዝገቦችዎ የግል ሆነው ይቆያሉ።';
+
+  @override
+  String get prayerJournal => 'የጸሎት ማስታወሻ';
+
+  @override
+  String get guestEntriesLocal => 'የእንግዳ መዝገቦች በዚህ መሣሪያ ላይ ይቀመጣሉ';
+
+  @override
+  String get prayerReminders => 'የጸሎት ማስታወሻዎች';
+
+  @override
+  String get remindersSetupNotice => 'የማስታወሻ መርሐ ግብር ገና አልተዘጋጀም።';
+
+  @override
+  String get worshipSetupNotice => 'የአምልኮ ሙዚቃና ሚዲያ ሲዘጋጅ ይገናኛል።';
+
+  @override
+  String get communitySetupNotice => 'የማኅበረሰብ ባህሪያት ማረጋገጫና የይዘት ቁጥጥር ይፈልጋሉ።';
+
+  @override
+  String get exploreWord => 'የእግዚአብሔርን ቃል ያስሱ';
+
+  @override
+  String get chooseTranslationDescription =>
+      'የሚመርጡትን የመጽሐፍ ቅዱስ ትርጉም ይምረጡና በቅዱስ ቃሉ ጉዞዎን ይጀምሩ።';
+
+  @override
+  String get browseTranslations => 'የመጽሐፍ ቅዱስ ትርጉሞችን ይመልከቱ';
+
+  @override
+  String get searchScripture => 'ቅዱስ ቃሉን ይፈልጉ';
+
+  @override
+  String get searchSetupNotice => 'የመጽሐፍ ቅዱስ ንባብ ሲዘጋጅ ፍለጋ ይገኛል።';
+
+  @override
+  String get studyToolsNotice => 'የግል የጥናት መሣሪያዎችዎን ያደራጁ።';
+
+  @override
+  String get chooseBible => 'መጽሐፍ ቅዱስ ይምረጡ';
+
+  @override
+  String get unableLoadTranslations => 'ትርጉሞችን መጫን አልተቻለም';
+
+  @override
+  String get tryAgain => 'እንደገና ይሞክሩ';
+
+  @override
+  String get yourBibles => 'የእርስዎ መጽሐፍ ቅዱሶች';
+
+  @override
+  String get moreLanguages => 'ተጨማሪ ቋንቋዎች';
+
+  @override
+  String get kjvNotFound => 'KJV በተገኘው ዝርዝር ውስጥ አልተገኘም።';
+
+  @override
+  String get amharicNotFound => 'አዲሱ መደበኛ ትርጉም በተገኘው ዝርዝር ውስጥ አልተገኘም።';
+
+  @override
+  String get oromoNotFound => 'Hiika Afaan Oromoo በተገኘው ዝርዝር ውስጥ አልተገኘም።';
+
+  @override
+  String get unableLoadBooks => 'የመጽሐፍ ቅዱስ መጻሕፍትን መጫን አልተቻለም';
+
+  @override
+  String get noBooksAvailable => 'ምንም መጽሐፍ አልተገኘም';
+
+  @override
+  String get appearance => 'ገጽታ';
+
+  @override
+  String get systemTheme => 'የስርዓት ቅንብር';
+
+  @override
+  String get lightTheme => 'ብርሃን';
+
+  @override
+  String get darkTheme => 'ጨለማ';
+
+  @override
+  String get language => 'ቋንቋ';
+
+  @override
+  String get systemDefault => 'የስርዓት ቋንቋ';
+
+  @override
+  String get english => 'English';
+
+  @override
+  String get amharic => 'አማርኛ';
+
+  @override
+  String get afaanOromo => 'Afaan Oromoo';
+
+  @override
+  String get dailyDevotionDescription => 'ማሰላሰል፣ ቅዱስ ቃል፣ ተግባራዊ አተገባበርና ጸሎት';
+
+  @override
+  String get bibleStudy => 'የመጽሐፍ ቅዱስ ጥናት';
+
+  @override
+  String get bibleStudyDescription => 'መመሪያዎችና የተዋቀረ ጥናት';
+
+  @override
+  String get christianLiving => 'ክርስቲያናዊ ኑሮ';
+
+  @override
+  String get christianLivingDescription => 'በእምነት ላይ የተመሠረቱ ልምዶችና መመሪያዎች';
+
+  @override
+  String get readingPlans => 'የንባብ ዕቅዶች';
+
+  @override
+  String get readingPlansDescription => 'የግል ዕቅዶችን ይፍጠሩና ይከተሉ';
+
+  @override
+  String get churchEvents => 'ቤተ ክርስቲያንና ዝግጅቶች';
+
+  @override
+  String get churchEventsDescription => 'የአካባቢ ዝግጅቶችና ስብሰባዎች';
+
+  @override
+  String get bethelAi => 'BETHEL AI';
+
+  @override
+  String get aiDescription => 'የተፈቀደ የAI ግንኙነት ያስፈልጋል';
+
+  @override
+  String get bookmarksNotes => 'ዕልባቶችና ማስታወሻዎች';
+
+  @override
+  String get personalStudyTools => 'የግል የጥናት መሣሪያዎች';
+
+  @override
+  String get guestMode => 'የእንግዳ ሁነታ';
+
+  @override
+  String get guestDescription =>
+      'መለያ ሳይኖር ይጠቀሙ። በዚህ መሣሪያ ላይ የተቀመጡ ማስታወሻዎችና ቅንብሮች ይጠበቃሉ።';
+}

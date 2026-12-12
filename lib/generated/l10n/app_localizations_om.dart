@@ -1,0 +1,321 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Oromo (`om`).
+class AppLocalizationsOm extends AppLocalizations {
+  AppLocalizationsOm([String locale = 'om']) : super(locale);
+
+  @override
+  String get home => 'Mana';
+
+  @override
+  String get bible => 'Macaafa Qulqulluu';
+
+  @override
+  String get prayer => 'Kadhannaa';
+
+  @override
+  String get worship => 'Waaqeffannaa';
+
+  @override
+  String get community => 'Hawaasa';
+
+  @override
+  String get more => 'Dabalata';
+
+  @override
+  String get goodMorning => 'Akkam bulte';
+
+  @override
+  String get tagline => 'Kristoos keessatti guddachuuf bakka';
+
+  @override
+  String get verseOfDay => 'Caqasa guyyaa';
+
+  @override
+  String get scriptureContentNotice =>
+      'Barreeffamni Caaffata Qulqullaa\'oo hayyamame erga qindaa\'ee booda caqasi guyyaa ni mul\'ata.';
+
+  @override
+  String get continueReading => 'Itti fufi';
+
+  @override
+  String get reading => 'Dubbisa';
+
+  @override
+  String get yourPrayerRoom => 'Kutaa kadhannaa kee';
+
+  @override
+  String get today => 'Har\'a';
+
+  @override
+  String get dailyDevotion => 'Jireenya hafuuraa guyyaa';
+
+  @override
+  String get devotionSubtitle => 'Yaadannoo fi kadhannaadhaan jalqabi';
+
+  @override
+  String get spiritualRhythm => 'Guddina hafuuraa kee';
+
+  @override
+  String get rhythmSubtitle => 'Imala guddina dhuunfaa kee';
+
+  @override
+  String get spiritualGrowth => 'Guddina Hafuuraa';
+
+  @override
+  String get growthSubtitle => 'Saffisa kee irratti guddadhu';
+
+  @override
+  String get growthPrivacyNotice =>
+      'Galmeen guddinaa fi galmoonni kee bilbila kana irratti qofa kuufamu.';
+
+  @override
+  String get todaysRhythms => 'Amaloota har\'aa';
+
+  @override
+  String get recentActivity => 'Sochii dhiheenyaa';
+
+  @override
+  String get noActivityRecorded => 'Hanga ammaatti sochii hin galmeessine.';
+
+  @override
+  String get scriptureReading => 'Caaffata Qulqullaa\'oo dubbisuu';
+
+  @override
+  String get prayerTime => 'Kadhannaa';
+
+  @override
+  String get learningTime => 'Barnoota';
+
+  @override
+  String get personalGoals => 'Galmoolee dhuunfaa';
+
+  @override
+  String get addGoal => 'Kaayyoo dabali';
+
+  @override
+  String get goalTitle => 'Kaayyoo';
+
+  @override
+  String get save => 'Olkaa\'i';
+
+  @override
+  String get cancel => 'Dhiisi';
+
+  @override
+  String get goalCompleted => 'Xumurame';
+
+  @override
+  String get noGoalsYet => 'Jalqabuuf galma dhuunfaa dabali.';
+
+  @override
+  String get reflectionJournal => 'Galmee xiinxalaa';
+
+  @override
+  String get addReflection => 'Xiinxala dabali';
+
+  @override
+  String get writeReflection => 'Xiinxala kee barreessi';
+
+  @override
+  String get noReflectionsYet => 'Xiinxalli kee asitti mul\'ata.';
+
+  @override
+  String get delete => 'Haqi';
+
+  @override
+  String get confirmDelete => 'Wanta kana haqaa?';
+
+  @override
+  String get growthLoadError =>
+      'Odeeffannoo guddinaa kee fe\'uun hin danda\'amne.';
+
+  @override
+  String get growthStorageError =>
+      'Jijjiirama kee olkaa\'uun hin danda\'amne. Irra deebi\'ii yaali.';
+
+  @override
+  String get growthProgressNotice =>
+      'Galmeen kun wanta ati galmeessuu filatte qofa agarsiisa; qabxii ykn safartuu bilchina hafuuraa miti.';
+
+  @override
+  String get bibleSubtitle => 'Dubbisi fi qo\'adhu';
+
+  @override
+  String get prayerSubtitle => 'Bakka tasgabbaa\'aa fi dhuunfaa';
+
+  @override
+  String get worshipSubtitle => 'Garaa kee qopheessi';
+
+  @override
+  String get communitySubtitle => 'Jaalalaan wal qunnamaa';
+
+  @override
+  String get back => 'Duubatti deebi\'i';
+
+  @override
+  String get amharicSection => 'Afaan Amaaraa';
+
+  @override
+  String get privateByDefault => 'Jalqaba irraa dhuunfaa';
+
+  @override
+  String get prayerPrivacyNotice =>
+      'Yoo ifatti qooduu filachuu baatte, galmeen kadhannaa kee dhuunfaa ta\'ee hafa.';
+
+  @override
+  String get prayerJournal => 'Galmee kadhannaa';
+
+  @override
+  String get guestEntriesLocal =>
+      'Galmeen keessummaa bilbila kana irratti kuufama';
+
+  @override
+  String get prayerReminders => 'Yaadachiisa kadhannaa';
+
+  @override
+  String get remindersSetupNotice =>
+      'Sagantaan yaadachiisaa amma iyyuu hin qindaa\'in.';
+
+  @override
+  String get worshipSetupNotice =>
+      'Waaqeffannaan muuziqaa fi miidiyaa hayyamame waliin ni wal qunnama.';
+
+  @override
+  String get communitySetupNotice =>
+      'Amaloonni hawaasaa mirkaneessaa fi imaammata to\'annoo qabiyyee barbaadu.';
+
+  @override
+  String get exploreWord => 'Dubbii Waaqayyoo qoradhu';
+
+  @override
+  String get chooseTranslationDescription =>
+      'Hiika Macaafa Qulqulluu filadhuutii imala Caaffata Qulqullaa\'oo jalqabi.';
+
+  @override
+  String get browseTranslations => 'Hiika Macaafa Qulqulluu ilaali';
+
+  @override
+  String get searchScripture => 'Caaffata Qulqullaa\'oo barbaadi';
+
+  @override
+  String get searchSetupNotice =>
+      'Yeroo dubbisni Macaafa Qulqulluu qophaa\'u barbaaduun ni jiraata.';
+
+  @override
+  String get studyToolsNotice => 'Meeshaalee qo\'annoo dhuunfaa kee qindeessi.';
+
+  @override
+  String get chooseBible => 'Macaafa Qulqulluu filadhu';
+
+  @override
+  String get unableLoadTranslations => 'Hiikawwan fe\'uun hin danda\'amne';
+
+  @override
+  String get tryAgain => 'Irra deebi\'ii yaali';
+
+  @override
+  String get yourBibles => 'Macaafota Qulqulluu kee';
+
+  @override
+  String get moreLanguages => 'Afaanota dabalataa';
+
+  @override
+  String get kjvNotFound => 'KJV tarree qabiyyee jiru keessatti hin argamne.';
+
+  @override
+  String get amharicNotFound =>
+      'አዲሱ መደበኛ ትርጉም tarree qabiyyee jiru keessatti hin argamne.';
+
+  @override
+  String get oromoNotFound =>
+      'Hiika Afaan Oromoo tarree qabiyyee jiru keessatti hin argamne.';
+
+  @override
+  String get unableLoadBooks =>
+      'Kitaabota Macaafa Qulqulluu fe\'uun hin danda\'amne';
+
+  @override
+  String get noBooksAvailable => 'Kitaabni hin jiru';
+
+  @override
+  String get appearance => 'Bifa';
+
+  @override
+  String get systemTheme => 'Sirna';
+
+  @override
+  String get lightTheme => 'Ifa';
+
+  @override
+  String get darkTheme => 'Dukkana';
+
+  @override
+  String get language => 'Afaan';
+
+  @override
+  String get systemDefault => 'Afaan sirnaa';
+
+  @override
+  String get english => 'English';
+
+  @override
+  String get amharic => 'አማርኛ';
+
+  @override
+  String get afaanOromo => 'Afaan Oromoo';
+
+  @override
+  String get dailyDevotionDescription =>
+      'Yaadannoo, Caaffata Qulqullaa\'oo, hojii irra oolchuu fi kadhannaa';
+
+  @override
+  String get bibleStudy => 'Qo\'annoo Macaafa Qulqulluu';
+
+  @override
+  String get bibleStudyDescription => 'Qajeelfamaa fi qo\'annoo sirna qabu';
+
+  @override
+  String get christianLiving => 'Jireenya Kiristaanaa';
+
+  @override
+  String get christianLivingDescription =>
+      'Amantii irratti hundaa\'an amala fi qajeelfama';
+
+  @override
+  String get readingPlans => 'Karoora dubbisaa';
+
+  @override
+  String get readingPlansDescription => 'Karoora dhuunfaa uumiitii hordofi';
+
+  @override
+  String get churchEvents => 'Mana amantii fi sagantaalee';
+
+  @override
+  String get churchEventsDescription =>
+      'Sagantaalee naannoo fi walga\'ii hawaasaa';
+
+  @override
+  String get bethelAi => 'BETHEL AI';
+
+  @override
+  String get aiDescription => 'Walitti hidhiinsa AI hayyamame barbaada';
+
+  @override
+  String get bookmarksNotes => 'Mallattoolee fi yaadannoo';
+
+  @override
+  String get personalStudyTools => 'Meeshaalee qo\'annoo dhuunfaa';
+
+  @override
+  String get guestMode => 'Haala keessummaa';
+
+  @override
+  String get guestDescription =>
+      'Akkaawuntii malee fayyadami. Yaadannoo fi qindaa\'inni naannoo kun bilbila kana irratti ni turu.';
+}

@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../../generated/l10n/app_localizations.dart';
 import '../../../shared/widgets/bethel_app_bar.dart';
 import 'screens/bible_translations_screen.dart';
 
@@ -8,8 +9,10 @@ class BibleScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+
     return Scaffold(
-      appBar: const BethelAppBar(title: 'Bible', subtitle: 'Read and study'),
+      appBar: BethelAppBar(title: l10n.bible, subtitle: l10n.bibleSubtitle),
       body: ListView(
         padding: const EdgeInsets.all(20),
         children: [
@@ -26,15 +29,12 @@ class BibleScreen extends StatelessWidget {
                   ),
                   const SizedBox(height: 16),
                   Text(
-                    'Explore the Word of God',
+                    l10n.exploreWord,
                     style: Theme.of(context).textTheme.titleLarge
                         ?.copyWith(fontWeight: FontWeight.w800),
                   ),
                   const SizedBox(height: 8),
-                  const Text(
-                    'Choose your preferred Bible translation '
-                    'and begin your journey through Scripture.',
-                  ),
+                  Text(l10n.chooseTranslationDescription),
                   const SizedBox(height: 20),
                   SizedBox(
                     width: double.infinity,
@@ -47,7 +47,7 @@ class BibleScreen extends StatelessWidget {
                         );
                       },
                       icon: const Icon(Icons.menu_book),
-                      label: const Text('Browse Bible Translations'),
+                      label: Text(l10n.browseTranslations),
                     ),
                   ),
                 ],
@@ -55,18 +55,16 @@ class BibleScreen extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 16),
-          const ListTile(
-            leading: Icon(Icons.search),
-            title: Text('Search Scripture'),
-            subtitle: Text(
-              'Search will be available after reading is configured.',
-            ),
+          ListTile(
+            leading: const Icon(Icons.search),
+            title: Text(l10n.searchScripture),
+            subtitle: Text(l10n.searchSetupNotice),
           ),
           const Divider(),
-          const ListTile(
-            leading: Icon(Icons.bookmarks_outlined),
-            title: Text('Bookmarks & Notes'),
-            subtitle: Text('Keep your personal study tools organized.'),
+          ListTile(
+            leading: const Icon(Icons.bookmarks_outlined),
+            title: Text(l10n.bookmarksNotes),
+            subtitle: Text(l10n.studyToolsNotice),
           ),
         ],
       ),

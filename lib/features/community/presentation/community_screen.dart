@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../../generated/l10n/app_localizations.dart';
 import '../../../shared/widgets/bethel_app_bar.dart';
 
 class CommunityScreen extends StatelessWidget {
@@ -7,20 +8,22 @@ class CommunityScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Scaffold(
-      appBar: BethelAppBar(title: 'Community', subtitle: 'Connect with care'),
+    final l10n = AppLocalizations.of(context);
+
+    return Scaffold(
+      appBar: BethelAppBar(
+        title: l10n.community,
+        subtitle: l10n.communitySubtitle,
+      ),
       body: Center(
         child: Padding(
-          padding: EdgeInsets.all(32),
+          padding: const EdgeInsets.all(32),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(Icons.groups_outlined, size: 44),
-              SizedBox(height: 16),
-              Text(
-                'Community features require authentication and moderation policies.',
-                textAlign: TextAlign.center,
-              ),
+              const Icon(Icons.groups_outlined, size: 44),
+              const SizedBox(height: 16),
+              Text(l10n.communitySetupNotice, textAlign: TextAlign.center),
             ],
           ),
         ),

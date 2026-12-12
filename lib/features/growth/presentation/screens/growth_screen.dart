@@ -1,0 +1,406 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../../../generated/l10n/app_localizations.dart';
+import '../../../../shared/widgets/bethel_app_bar.dart';
+import '../../data/models/growth_data.dart';
+import '../../data/repositories/growth_repository.dart';
+import '../providers/growth_provider.dart';
+
+class GrowthScreen extends ConsumerWidget {
+  const GrowthScreen({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final growth = ref.watch(growthProvider);
+
+    return Scaffold(
+      appBar: BethelAppBar(
+        title: l10n.spiritualGrowth,
+        subtitle: l10n.growthSubtitle,
+        showBackButton: true,
+      ),
+      body: growth.when(
+        loading: () => const Center(child: CircularProgressIndicator()),
+        error: (error, stackTrace) => Center(
+          child: Padding(
+            padding: const EdgeInsets.all(24),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(l10n.growthLoadError, textAlign: TextAlign.center),
+                const SizedBox(height: 12),
+                OutlinedButton(
+                  onPressed: () => ref.invalidate(growthProvider),
+                  child: Text(l10n.tryAgain),
+                ),
+              ],
+            ),
+          ),
+        ),
+        data: (data) => _GrowthContent(data: data, l10n: l10n),
+      ),
+    );
+  }
+}
+
+class _GrowthContent extends ConsumerWidget {
+  const _GrowthContent({required this.data, required this.l10n});
+
+  final GrowthData data;
+  final AppLocalizations l10n;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
+      children: [
+        Card(
+          child: ListTile(
+            leading: const Icon(Icons.lock_outline),
+            title: Text(l10n.growthPrivacyNotice),
+          ),
+        ),
+        const SizedBox(height: 16),
+        _sectionTitle(context, l10n.todaysRhythms),
+        for (final activity in GrowthActivity.values)
+          _activityTile(context, ref, activity),
+        const SizedBox(height: 12),
+        _sectionTitle(
+          context,
+          l10n.personalGoals,
+          action: TextButton.icon(
+            onPressed: () => _addGoal(context, ref),
+            icon: const Icon(Icons.add),
+            label: Text(l10n.addGoal),
+          ),
+        ),
+        if (data.goals.isEmpty)
+          _emptyCard(l10n.noGoalsYet)
+        else
+          for (final goal in data.goals) _goalTile(context, ref, goal),
+        const SizedBox(height: 12),
+        _sectionTitle(
+          context,
+          l10n.reflectionJournal,
+          action: TextButton.icon(
+            onPressed: () => _addReflection(context, ref),
+            icon: const Icon(Icons.add),
+            label: Text(l10n.addReflection),
+          ),
+        ),
+        if (data.journalEntries.isEmpty)
+          _emptyCard(l10n.noReflectionsYet)
+        else
+          for (final entry in data.journalEntries)
+            _journalTile(context, ref, entry),
+        const SizedBox(height: 12),
+        _sectionTitle(context, l10n.recentActivity),
+        if (data.days.isEmpty)
+          _emptyCard(l10n.noActivityRecorded)
+        else
+          for (final day in data.days.take(7)) _dayTile(context, day),
+        const SizedBox(height: 12),
+        Text(
+          l10n.growthProgressNotice,
+          style: Theme.of(context).textTheme.bodySmall,
+          textAlign: TextAlign.center,
+        ),
+      ],
+    );
+  }
+
+  Widget _sectionTitle(BuildContext context, String title, {Widget? action}) {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(4, 8, 0, 8),
+      child: Row(
+        children: [
+          Expanded(
+            child: Text(
+              title,
+              style: Theme.of(context).textTheme.titleMedium
+                  ?.copyWith(fontWeight: FontWeight.w800),
+            ),
+          ),
+          ?action,
+        ],
+      ),
+    );
+  }
+
+  Widget _activityTile(
+    BuildContext context,
+    WidgetRef ref,
+    GrowthActivity activity,
+  ) {
+    final today = growthDateKey(DateTime.now());
+    final day = data.days.where((item) => item.dateKey == today);
+    final checked = day.isNotEmpty && day.first.includes(activity);
+
+    return Card(
+      margin: const EdgeInsets.only(bottom: 8),
+      child: CheckboxListTile(
+        value: checked,
+        title: Text(_activityName(activity)),
+        onChanged: (value) => _runAction(
+          context,
+          () => ref
+              .read(growthProvider.notifier)
+              .setActivity(activity, value ?? false),
+        ),
+      ),
+    );
+  }
+
+  Widget _goalTile(BuildContext context, WidgetRef ref, GrowthGoal goal) {
+    return Card(
+      margin: const EdgeInsets.only(bottom: 8),
+      child: CheckboxListTile(
+        value: goal.isCompleted,
+        title: Text(
+          goal.title,
+          style: goal.isCompleted
+              ? const TextStyle(decoration: TextDecoration.lineThrough)
+              : null,
+        ),
+        subtitle: goal.isCompleted ? Text(l10n.goalCompleted) : null,
+        onChanged: (_) => _runAction(
+          context,
+          () => ref.read(growthProvider.notifier).toggleGoal(goal.id),
+        ),
+        secondary: IconButton(
+          tooltip: l10n.delete,
+          onPressed: () async {
+            final confirmed = await _confirmDelete(context);
+            if (!confirmed || !context.mounted) return;
+            await _runAction(
+              context,
+              () => ref.read(growthProvider.notifier).deleteGoal(goal.id),
+            );
+          },
+          icon: const Icon(Icons.delete_outline),
+        ),
+      ),
+    );
+  }
+
+  Widget _journalTile(
+    BuildContext context,
+    WidgetRef ref,
+    GrowthJournalEntry entry,
+  ) {
+    final date = MaterialLocalizations.of(context)
+        .formatShortDate(entry.createdAt.toLocal());
+
+    return Card(
+      margin: const EdgeInsets.only(bottom: 8),
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(16, 8, 8, 8),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(date, style: Theme.of(context).textTheme.labelSmall),
+                  const SizedBox(height: 6),
+                  Text(entry.text),
+                ],
+              ),
+            ),
+            IconButton(
+              tooltip: l10n.delete,
+              onPressed: () async {
+                final confirmed = await _confirmDelete(context);
+                if (!confirmed || !context.mounted) return;
+                await _runAction(
+                  context,
+                  () => ref
+                      .read(growthProvider.notifier)
+                      .deleteJournalEntry(entry.id),
+                );
+              },
+              icon: const Icon(Icons.delete_outline),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _dayTile(BuildContext context, GrowthDay day) {
+    final date = MaterialLocalizations.of(context)
+        .formatShortDate(DateTime.parse(day.dateKey));
+    final activities = GrowthActivity.values
+        .where(day.includes)
+        .map(_activityName)
+        .join(' · ');
+
+    return Card(
+      margin: const EdgeInsets.only(bottom: 8),
+      child: ListTile(
+        leading: const Icon(Icons.event_note_outlined),
+        title: Text(date),
+        subtitle: Text(activities),
+      ),
+    );
+  }
+
+  Widget _emptyCard(String message) {
+    return Card(
+      child: Padding(padding: const EdgeInsets.all(16), child: Text(message)),
+    );
+  }
+
+  String _activityName(GrowthActivity activity) {
+    return switch (activity) {
+      GrowthActivity.scripture => l10n.scriptureReading,
+      GrowthActivity.prayer => l10n.prayerTime,
+      GrowthActivity.learning => l10n.learningTime,
+    };
+  }
+
+  Future<void> _addGoal(BuildContext context, WidgetRef ref) async {
+    final title = await _showTextDialog(
+      context,
+      title: l10n.addGoal,
+      label: l10n.goalTitle,
+      multiline: false,
+    );
+    if (title == null || !context.mounted) return;
+
+    await _runAction(
+      context,
+      () => ref.read(growthProvider.notifier).addGoal(title),
+    );
+  }
+
+  Future<void> _addReflection(BuildContext context, WidgetRef ref) async {
+    final text = await _showTextDialog(
+      context,
+      title: l10n.addReflection,
+      label: l10n.writeReflection,
+      multiline: true,
+    );
+    if (text == null || !context.mounted) return;
+
+    await _runAction(
+      context,
+      () => ref.read(growthProvider.notifier).addJournalEntry(text),
+    );
+  }
+
+  Future<String?> _showTextDialog(
+    BuildContext context, {
+    required String title,
+    required String label,
+    required bool multiline,
+  }) {
+    return showDialog<String>(
+      context: context,
+      builder: (context) => _TextEntryDialog(
+        title: title,
+        label: label,
+        saveLabel: l10n.save,
+        cancelLabel: l10n.cancel,
+        multiline: multiline,
+      ),
+    );
+  }
+
+  Future<bool> _confirmDelete(BuildContext context) async {
+    return await showDialog<bool>(
+          context: context,
+          builder: (context) => AlertDialog(
+            content: Text(l10n.confirmDelete),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(context, false),
+                child: Text(l10n.cancel),
+              ),
+              TextButton(
+                onPressed: () => Navigator.pop(context, true),
+                child: Text(l10n.delete),
+              ),
+            ],
+          ),
+        ) ??
+        false;
+  }
+
+  Future<void> _runAction(
+    BuildContext context,
+    Future<void> Function() action,
+  ) async {
+    try {
+      await action();
+    } on GrowthRepositoryException {
+      if (!context.mounted) return;
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(l10n.growthStorageError)));
+    }
+  }
+}
+
+class _TextEntryDialog extends StatefulWidget {
+  const _TextEntryDialog({
+    required this.title,
+    required this.label,
+    required this.saveLabel,
+    required this.cancelLabel,
+    required this.multiline,
+  });
+
+  final String title;
+  final String label;
+  final String saveLabel;
+  final String cancelLabel;
+  final bool multiline;
+
+  @override
+  State<_TextEntryDialog> createState() => _TextEntryDialogState();
+}
+
+class _TextEntryDialogState extends State<_TextEntryDialog> {
+  late final TextEditingController _controller;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = TextEditingController();
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AlertDialog(
+      title: Text(widget.title),
+      content: TextField(
+        controller: _controller,
+        autofocus: true,
+        maxLines: widget.multiline ? 6 : 1,
+        decoration: InputDecoration(labelText: widget.label),
+        onChanged: (_) => setState(() {}),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(context),
+          child: Text(widget.cancelLabel),
+        ),
+        FilledButton(
+          onPressed: _controller.text.trim().isEmpty
+              ? null
+              : () => Navigator.pop(context, _controller.text.trim()),
+          child: Text(widget.saveLabel),
+        ),
+      ],
+    );
+  }
+}

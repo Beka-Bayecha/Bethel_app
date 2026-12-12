@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../../generated/l10n/app_localizations.dart';
 import '../../../shared/widgets/bethel_app_bar.dart';
 
 class PrayerScreen extends StatelessWidget {
@@ -7,32 +8,32 @@ class PrayerScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+
     return Scaffold(
-      appBar: const BethelAppBar(title: 'Prayer', subtitle: 'A quiet, private room'),
+      appBar: BethelAppBar(title: l10n.prayer, subtitle: l10n.prayerSubtitle),
       body: ListView(
         padding: const EdgeInsets.all(20),
-        children: const [
+        children: [
           Card(
             child: ListTile(
-              contentPadding: EdgeInsets.all(16),
-              leading: Icon(Icons.lock_outline),
-              title: Text('Private by default'),
-              subtitle: Text(
-                'Prayer entries stay private unless you explicitly choose to share them.',
-              ),
+              contentPadding: const EdgeInsets.all(16),
+              leading: const Icon(Icons.lock_outline),
+              title: Text(l10n.privateByDefault),
+              subtitle: Text(l10n.prayerPrivacyNotice),
             ),
           ),
-          SizedBox(height: 12),
+          const SizedBox(height: 12),
           ListTile(
-            leading: Icon(Icons.edit_note_outlined),
-            title: Text('Prayer journal'),
-            subtitle: Text('Guest entries use local storage'),
+            leading: const Icon(Icons.edit_note_outlined),
+            title: Text(l10n.prayerJournal),
+            subtitle: Text(l10n.guestEntriesLocal),
           ),
-          Divider(),
+          const Divider(),
           ListTile(
-            leading: Icon(Icons.notifications_none),
-            title: Text('Prayer reminders'),
-            subtitle: Text('Local reminder configuration is next'),
+            leading: const Icon(Icons.notifications_none),
+            title: Text(l10n.prayerReminders),
+            subtitle: Text(l10n.remindersSetupNotice),
           ),
         ],
       ),

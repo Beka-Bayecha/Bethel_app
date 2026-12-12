@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../generated/l10n/app_localizations.dart';
 import '../../data/models/bible_translation.dart';
 import '../../data/repositories/bible_repository.dart';
 import '../../../../core/services/bible_api_service.dart';
@@ -89,8 +90,10 @@ class _BibleTranslationsScreenState extends State<BibleTranslationsScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+
     return Scaffold(
-      appBar: AppBar(title: const Text('Choose a Bible'), centerTitle: true),
+      appBar: AppBar(title: Text(l10n.chooseBible), centerTitle: true),
       body: FutureBuilder<List<BibleTranslation>>(
         future: _translationsFuture,
         builder: (context, snapshot) {
@@ -105,11 +108,11 @@ class _BibleTranslationsScreenState extends State<BibleTranslationsScreen> {
                 children: [
                   const Icon(Icons.wifi_off_rounded, size: 48),
                   const SizedBox(height: 16),
-                  const Text('Unable to load translations'),
+                  Text(l10n.unableLoadTranslations),
                   const SizedBox(height: 12),
                   ElevatedButton(
                     onPressed: _retryLoading,
-                    child: const Text('Try again'),
+                    child: Text(l10n.tryAgain),
                   ),
                 ],
               ),
@@ -159,42 +162,40 @@ class _BibleTranslationsScreenState extends State<BibleTranslationsScreen> {
           return ListView(
             padding: const EdgeInsets.all(16),
             children: [
-              _sectionTitle('Your Bibles'),
+              _sectionTitle(l10n.yourBibles),
 
-              _sectionTitle('English'),
+              _sectionTitle(l10n.english),
               if (kjv != null)
                 _translationTile(
                   kjv,
                   displayName: 'King James Version (KJV)',
-                  subtitle: 'English',
+                  subtitle: l10n.english,
                 )
               else
-                const Text('KJV was not found in the API catalog.'),
+                Text(l10n.kjvNotFound),
 
-              _sectionTitle('አማርኛ · Amharic'),
+              _sectionTitle(l10n.amharicSection),
               if (amharic != null)
                 _translationTile(
                   amharic,
                   displayName: 'አዲሱ መደበኛ ትርጉም',
-                  subtitle: 'Amharic',
+                  subtitle: l10n.amharic,
                 )
               else
-                const Text('አዲሱ መደበኛ ትርጉም was not found in the API catalog.'),
+                Text(l10n.amharicNotFound),
 
-              _sectionTitle('Afaan Oromo'),
+              _sectionTitle(l10n.afaanOromo),
               if (oromo != null)
                 _translationTile(
                   oromo,
-                  displayName: 'Macaafa Qulqulluu',
-                  subtitle: 'Afaan Oromo',
+                  displayName: 'Hiika Afaan Oromoo',
+                  subtitle: l10n.afaanOromo,
                 )
               else
-                const Text(
-                  'Macaafa Qulqulluu was not found in the API catalog.',
-                ),
+                Text(l10n.oromoNotFound),
 
               if (others.isNotEmpty) ...[
-                _sectionTitle('More Languages'),
+                _sectionTitle(l10n.moreLanguages),
                 for (final translation in others) _translationTile(translation),
               ],
             ],

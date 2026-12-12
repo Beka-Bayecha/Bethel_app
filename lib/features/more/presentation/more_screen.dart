@@ -2,7 +2,9 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/providers/locale_provider.dart';
 import '../../../core/providers/theme_provider.dart';
+import '../../../generated/l10n/app_localizations.dart';
 
 class MoreScreen extends ConsumerWidget {
   const MoreScreen({super.key});
@@ -10,77 +12,120 @@ class MoreScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final themeMode = ref.watch(themeModeProvider);
+    final locale = ref.watch(appLocaleProvider);
+    final l10n = AppLocalizations.of(context);
+    final selectedLanguage = locale?.languageCode ?? 'system';
 
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(
-          tooltip: 'Back',
+          tooltip: l10n.back,
           icon: const Icon(Icons.arrow_back),
           onPressed: () => context.pop(),
         ),
-        title: const Text('More'),
+        title: Text(l10n.more),
       ),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
         children: [
-          const _MenuTile(
+          _MenuTile(
+            icon: Icons.insights_outlined,
+            title: l10n.spiritualGrowth,
+            subtitle: l10n.growthSubtitle,
+            onTap: () => context.push('/growth'),
+          ),
+          _MenuTile(
             icon: Icons.wb_sunny_outlined,
-            title: 'Daily Devotion',
-            subtitle: 'Reflection, Scripture, application, and prayer',
+            title: l10n.dailyDevotion,
+            subtitle: l10n.dailyDevotionDescription,
           ),
-          const _MenuTile(
+          _MenuTile(
             icon: Icons.school_outlined,
-            title: 'Bible Study',
-            subtitle: 'Guides and structured study',
+            title: l10n.bibleStudy,
+            subtitle: l10n.bibleStudyDescription,
           ),
-          const _MenuTile(
+          _MenuTile(
             icon: Icons.volunteer_activism_outlined,
-            title: 'Christian Living',
-            subtitle: 'Faith-centered habits and guidance',
+            title: l10n.christianLiving,
+            subtitle: l10n.christianLivingDescription,
           ),
-          const _MenuTile(
+          _MenuTile(
             icon: Icons.calendar_month_outlined,
-            title: 'Reading Plans',
-            subtitle: 'Create and follow personal plans',
+            title: l10n.readingPlans,
+            subtitle: l10n.readingPlansDescription,
           ),
-          const _MenuTile(
+          _MenuTile(
             icon: Icons.church_outlined,
-            title: 'Church & Events',
-            subtitle: 'Local events and community gatherings',
+            title: l10n.churchEvents,
+            subtitle: l10n.churchEventsDescription,
           ),
-          const _MenuTile(
+          _MenuTile(
             icon: Icons.auto_awesome_outlined,
-            title: 'BETHEL AI',
-            subtitle: 'Requires an approved AI integration',
+            title: l10n.bethelAi,
+            subtitle: l10n.aiDescription,
           ),
-          const _MenuTile(
+          _MenuTile(
             icon: Icons.bookmarks_outlined,
-            title: 'Bookmarks & Notes',
-            subtitle: 'Personal study tools',
+            title: l10n.bookmarksNotes,
+            subtitle: l10n.personalStudyTools,
           ),
           const SizedBox(height: 18),
           Text(
-            'Appearance',
-            style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                  fontWeight: FontWeight.w800,
-                ),
+            l10n.language,
+            style: Theme.of(context).textTheme.titleMedium
+                ?.copyWith(fontWeight: FontWeight.w800),
+          ),
+          const SizedBox(height: 8),
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: DropdownButton<String>(
+                value: selectedLanguage,
+                isExpanded: true,
+                underline: const SizedBox.shrink(),
+                items: [
+                  DropdownMenuItem(
+                    value: 'system',
+                    child: Text(l10n.systemDefault),
+                  ),
+                  DropdownMenuItem(value: 'en', child: Text(l10n.english)),
+                  DropdownMenuItem(value: 'am', child: Text(l10n.amharic)),
+                  DropdownMenuItem(value: 'om', child: Text(l10n.afaanOromo)),
+                ],
+                onChanged: (value) {
+                  final nextLocale = switch (value) {
+                    'en' => const Locale('en'),
+                    'am' => const Locale('am'),
+                    'om' => const Locale('om'),
+                    _ => null,
+                  };
+                  ref.read(appLocaleProvider.notifier).setLocale(nextLocale);
+                },
+              ),
+            ),
+          ),
+          const SizedBox(height: 18),
+          Text(
+            l10n.appearance,
+            style: Theme.of(context).textTheme.titleMedium
+                ?.copyWith(fontWeight: FontWeight.w800),
           ),
           const SizedBox(height: 8),
           SegmentedButton<ThemeMode>(
-            segments: const [
+            segments: [
               ButtonSegment(
                 value: ThemeMode.system,
-                label: Text('System'),
+                label: Text(l10n.systemTheme),
                 icon: Icon(Icons.brightness_auto_outlined),
               ),
               ButtonSegment(
                 value: ThemeMode.light,
-                label: Text('Light'),
+                label: Text(l10n.lightTheme),
                 icon: Icon(Icons.light_mode_outlined),
               ),
               ButtonSegment(
                 value: ThemeMode.dark,
-                label: Text('Dark'),
+                label: Text(l10n.darkTheme),
                 icon: Icon(Icons.dark_mode_outlined),
               ),
             ],
@@ -92,13 +137,11 @@ class MoreScreen extends ConsumerWidget {
             },
           ),
           const SizedBox(height: 18),
-          const Card(
+          Card(
             child: ListTile(
-              leading: Icon(Icons.person_outline),
-              title: Text('Guest mode'),
-              subtitle: Text(
-                'Explore without an account. Local-only notes and settings are preserved on this device.',
-              ),
+              leading: const Icon(Icons.person_outline),
+              title: Text(l10n.guestMode),
+              subtitle: Text(l10n.guestDescription),
             ),
           ),
         ],
@@ -112,11 +155,13 @@ class _MenuTile extends StatelessWidget {
     required this.icon,
     required this.title,
     required this.subtitle,
+    this.onTap,
   });
 
   final IconData icon;
   final String title;
   final String subtitle;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -129,7 +174,8 @@ class _MenuTile extends StatelessWidget {
         ),
         title: Text(title),
         subtitle: Text(subtitle),
-        trailing: const Icon(Icons.chevron_right),
+        onTap: onTap,
+        trailing: onTap == null ? null : const Icon(Icons.chevron_right),
       ),
     );
   }
