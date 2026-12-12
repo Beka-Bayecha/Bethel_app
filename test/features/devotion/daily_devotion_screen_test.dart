@@ -1,4 +1,5 @@
 import 'package:bethel/app/bethel_app.dart';
+import 'package:bethel/core/providers/locale_provider.dart';
 import 'package:bethel/features/devotion/data/models/daily_devotional.dart';
 import 'package:bethel/features/devotion/data/repositories/devotion_repository.dart';
 import 'package:bethel/features/devotion/presentation/providers/devotion_provider.dart';
@@ -8,6 +9,74 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
+  testWidgets('daily devotion follows English, Amharic, and Oromo locales', (
+    tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({});
+    const translations = [
+      (
+        locale: 'en',
+        moreLabel: 'More',
+        devotionLabel: 'Daily devotion',
+        title: 'A lamp for the next step',
+        reflectionLabel: 'Reflection',
+      ),
+      (
+        locale: 'am',
+        moreLabel: 'ተጨማሪ',
+        devotionLabel: 'የዕለት አምልኮ',
+        title: 'ለቀጣዩ እርምጃ መብራት',
+        reflectionLabel: 'ማሰላሰል',
+      ),
+      (
+        locale: 'om',
+        moreLabel: 'Dabalata',
+        devotionLabel: 'Jireenya hafuuraa guyyaa',
+        title: 'Ifa tarkaanfii itti aanuuf',
+        reflectionLabel: 'Xiinxala',
+      ),
+    ];
+
+    for (final translation in translations) {
+      final pageData = DailyDevotionPageData(
+        devotional: DailyDevotional(
+          id: 'devotion-${translation.locale}',
+          publishedOn: DateTime(2026, 12, 12),
+          locale: translation.locale,
+          title: translation.title,
+          scriptureReference: 'Psalm 119:105',
+          reflection: 'Test reflection',
+          application: 'Test application',
+          questions: const [],
+        ),
+        reflectionNote: '',
+        isSaved: false,
+      );
+
+      await tester.pumpWidget(
+        ProviderScope(
+          key: ValueKey(translation.locale),
+          overrides: [
+            appLocaleProvider.overrideWith(
+              () => _FixedLocaleController(Locale(translation.locale)),
+            ),
+            dailyDevotionalProvider(translation.locale)
+                .overrideWith((ref) async => pageData),
+          ],
+          child: const BethelApp(),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.byTooltip(translation.moreLabel));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(translation.devotionLabel));
+      await tester.pumpAndSettle();
+
+      expect(find.text(translation.title), findsOneWidget);
+      expect(find.text(translation.reflectionLabel), findsOneWidget);
+    }
+  });
+
   testWidgets('daily devotion saves a private reflection and bookmark', (
     tester,
   ) async {
@@ -77,4 +146,13 @@ class _RecordingDevotionRepository extends DevotionRepository {
     savedReflection = reflectionNote.trim();
     savedAsBookmark = isSaved;
   }
+}
+
+class _FixedLocaleController extends AppLocaleController {
+  _FixedLocaleController(this.locale);
+
+  final Locale locale;
+
+  @override
+  Locale? build() => locale;
 }

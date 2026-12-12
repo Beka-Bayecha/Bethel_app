@@ -29,10 +29,44 @@ class BethelApp extends ConsumerWidget {
       supportedLocales: AppLocalizations.supportedLocales,
       localizationsDelegates: const [
         AppLocalizations.delegate,
+        _OromoMaterialLocalizationsDelegate(),
         GlobalMaterialLocalizations.delegate,
+        _OromoCupertinoLocalizationsDelegate(),
         GlobalWidgetsLocalizations.delegate,
         GlobalCupertinoLocalizations.delegate,
       ],
     );
   }
+}
+
+class _OromoMaterialLocalizationsDelegate
+    extends LocalizationsDelegate<MaterialLocalizations> {
+  const _OromoMaterialLocalizationsDelegate();
+
+  @override
+  bool isSupported(Locale locale) => locale.languageCode == 'om';
+
+  @override
+  Future<MaterialLocalizations> load(Locale locale) {
+    return GlobalMaterialLocalizations.delegate.load(const Locale('en'));
+  }
+
+  @override
+  bool shouldReload(_OromoMaterialLocalizationsDelegate old) => false;
+}
+
+class _OromoCupertinoLocalizationsDelegate
+    extends LocalizationsDelegate<CupertinoLocalizations> {
+  const _OromoCupertinoLocalizationsDelegate();
+
+  @override
+  bool isSupported(Locale locale) => locale.languageCode == 'om';
+
+  @override
+  Future<CupertinoLocalizations> load(Locale locale) {
+    return GlobalCupertinoLocalizations.delegate.load(const Locale('en'));
+  }
+
+  @override
+  bool shouldReload(_OromoCupertinoLocalizationsDelegate old) => false;
 }

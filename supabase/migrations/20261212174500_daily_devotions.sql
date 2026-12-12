@@ -15,6 +15,9 @@ create table if not exists public.devotionals (
 
 alter table public.devotionals enable row level security;
 
+drop policy if exists "Anyone can read published devotionals"
+  on public.devotionals;
+
 create policy "Anyone can read published devotionals"
   on public.devotionals
   for select
@@ -34,11 +37,17 @@ create table if not exists public.devotional_user_state (
 
 alter table public.devotional_user_state enable row level security;
 
+drop policy if exists "Users can read their devotional state"
+  on public.devotional_user_state;
+
 create policy "Users can read their devotional state"
   on public.devotional_user_state
   for select
   to authenticated
   using (auth.uid() = user_id);
+
+drop policy if exists "Users can add their devotional state"
+  on public.devotional_user_state;
 
 create policy "Users can add their devotional state"
   on public.devotional_user_state
@@ -46,12 +55,18 @@ create policy "Users can add their devotional state"
   to authenticated
   with check (auth.uid() = user_id);
 
+drop policy if exists "Users can update their devotional state"
+  on public.devotional_user_state;
+
 create policy "Users can update their devotional state"
   on public.devotional_user_state
   for update
   to authenticated
   using (auth.uid() = user_id)
   with check (auth.uid() = user_id);
+
+drop policy if exists "Users can remove their devotional state"
+  on public.devotional_user_state;
 
 create policy "Users can remove their devotional state"
   on public.devotional_user_state
