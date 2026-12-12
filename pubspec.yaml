@@ -43,6 +43,7 @@ dependencies:
   flutter_localizations:
     sdk: flutter
   http: ^1.6.0
+  share_plus: ^13.3.1
 
 dev_dependencies:
   flutter_test:
@@ -61,6 +62,10 @@ dev_dependencies:
 # The following section is specific to Flutter packages.
 flutter:
   generate: true
+  assets:
+    - assets/bible/am2000/
+    - assets/bible/am1954/
+    - assets/bible/oromiffa/
 
   # The following line ensures that the Material Icons font is
   # included with your application, so that you can use the icons in

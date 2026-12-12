@@ -176,7 +176,7 @@ class AppLocalizationsAm extends AppLocalizations {
       'በዚህ መሣሪያ ላይ ተቀምጧል፤ ወደ ደመና ማመሳሰል በመጠባበቅ ላይ ነው።';
 
   @override
-  String get retrySync => 'እንደገና አመሳስል';
+  String get retrySync => 'ማመሳሰሉን እንደገና ይሞክሩ';
 
   @override
   String get growthProgressNotice =>
@@ -267,6 +267,131 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get oromoNotFound => 'Hiika Afaan Oromoo በተገኘው ዝርዝር ውስጥ አልተገኘም።';
+
+  @override
+  String get bibleTranslationAm2000 => 'አማርኛ — am2000 የውሂብ መለያ';
+
+  @override
+  String get bibleTranslationAm1954 => 'አማርኛ — am1954 የውሂብ መለያ';
+
+  @override
+  String get bibleTranslationOromiffa => 'ኦሮምኛ — oromiffa የውሂብ መለያ';
+
+  @override
+  String get bibleKjvUnavailable =>
+      'የእንግሊዝኛ KJV ውሂብ አልተካተተም። ፈቃድ ያለው ይዘት ሲገኝ ብቻ ይታያል።';
+
+  @override
+  String get bibleLoadError => 'የመጽሐፍ ቅዱስ ይዘትን መጫን አልተቻለም።';
+
+  @override
+  String get noBibleSavedVerses => 'እስካሁን ምንም የመጽሐፍ ቅዱስ ጥቅሶችን አላስቀመጡም።';
+
+  @override
+  String get removeAnnotation => 'የተቀመጠውን ጥቅስ መረጃ ያስወግዱ';
+
+  @override
+  String get bookSearchHint => 'መጻሕፍትን ይፈልጉ';
+
+  @override
+  String get noBooksFound => 'የሚዛመዱ መጻሕፍት አልተገኙም።';
+
+  @override
+  String get chapters => 'ምዕራፎች';
+
+  @override
+  String get allBooks => 'ሁሉም';
+
+  @override
+  String get oldTestament => 'ብሉይ ኪዳን';
+
+  @override
+  String get newTestament => 'አዲስ ኪዳን';
+
+  @override
+  String get selectChapter => 'ምዕራፍ ይምረጡ';
+
+  @override
+  String get chapter => 'ምዕራፍ';
+
+  @override
+  String get previousChapter => 'ያለፈው ምዕራፍ';
+
+  @override
+  String get nextChapter => 'ቀጣይ ምዕራፍ';
+
+  @override
+  String get searchBible => 'መጽሐፍ ቅዱስን ይፈልጉ';
+
+  @override
+  String get searchBibleHint => 'በዚህ ትርጉም ውስጥ ቃላትን ይፈልጉ';
+
+  @override
+  String get searchBibleNoResults => 'የሚዛመዱ ጥቅሶች አልተገኙም።';
+
+  @override
+  String get searchBibleError => 'የመጽሐፍ ቅዱስ ፍለጋውን ማጠናቀቅ አልተቻለም።';
+
+  @override
+  String get searchingBible => 'በዚህ ትርጉም ውስጥ በመፈለግ ላይ…';
+
+  @override
+  String get readingSettings => 'የንባብ ቅንብሮች';
+
+  @override
+  String get fontSize => 'የጽሑፍ መጠን';
+
+  @override
+  String get lineSpacing => 'የመስመር ክፍተት';
+
+  @override
+  String get verseActions => 'የጥቅስ አማራጮች';
+
+  @override
+  String get bookmarkVerse => 'ጥቅሱን ዕልባት ያድርጉ';
+
+  @override
+  String get removeVerseBookmark => 'ዕልባቱን ያስወግዱ';
+
+  @override
+  String get highlightVerse => 'ጥቅሱን ያድምቁ';
+
+  @override
+  String get removeVerseHighlight => 'ማድመቂያውን ያስወግዱ';
+
+  @override
+  String get personalVerseNote => 'የግል ማስታወሻ';
+
+  @override
+  String get copyVerse => 'ጥቅሱን ቅዳ';
+
+  @override
+  String get shareVerse => 'ጥቅሱን አጋራ';
+
+  @override
+  String get saveNote => 'ማስታወሻውን አስቀምጥ';
+
+  @override
+  String get verseCopied => 'ጥቅሱ ተቀድቷል';
+
+  @override
+  String get noteSaved => 'ማስታወሻው ተቀምጧል';
+
+  @override
+  String get bibleSyncPending =>
+      'በዚህ መሣሪያ ላይ ተቀምጧል፤ የመጽሐፍ ቅዱስ ማመሳሰል በመጠባበቅ ላይ ነው።';
+
+  @override
+  String get latestRead => 'ንባብዎን ይቀጥሉ';
+
+  @override
+  String get bibleMissingVerseText =>
+      'በቀረበው የውሂብ ስብስብ ውስጥ ጽሑፍ የሌላቸው አንዳንድ ጥቅሶች ከዚህ ንባብ ተወግደዋል።';
+
+  @override
+  String bibleAssetsUnavailable(String translation) {
+    return '$translation የኦፍላይን መጽሐፍ ቅዱስ ፋይሎች በዚህ ግንባታ ውስጥ አልተካተቱም። ፈቃድ ያላቸውን JSON ፋይሎች በ assets/bible/$translation/ ውስጥ ያክሉና እንደገና ይገንቡ።';
+  }
 
   @override
   String get unableLoadBooks => 'የመጽሐፍ ቅዱስ መጻሕፍትን መጫን አልተቻለም';

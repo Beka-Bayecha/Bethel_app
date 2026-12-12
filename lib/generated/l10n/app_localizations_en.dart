@@ -277,6 +277,131 @@ class AppLocalizationsEn extends AppLocalizations {
       'Hiika Afaan Oromoo was not found in the available catalog.';
 
   @override
+  String get bibleTranslationAm2000 => 'Amharic — am2000 dataset';
+
+  @override
+  String get bibleTranslationAm1954 => 'Amharic — am1954 dataset';
+
+  @override
+  String get bibleTranslationOromiffa => 'Afaan Oromo — oromiffa dataset';
+
+  @override
+  String get bibleKjvUnavailable =>
+      'English KJV data is not included. It will appear only when authorized content is available.';
+
+  @override
+  String get bibleLoadError => 'Bible content could not be loaded.';
+
+  @override
+  String get noBibleSavedVerses => 'You have not saved any Bible verses yet.';
+
+  @override
+  String get removeAnnotation => 'Remove saved verse data';
+
+  @override
+  String get bookSearchHint => 'Search books';
+
+  @override
+  String get noBooksFound => 'No matching books found.';
+
+  @override
+  String get chapters => 'chapters';
+
+  @override
+  String get allBooks => 'All';
+
+  @override
+  String get oldTestament => 'Old Testament';
+
+  @override
+  String get newTestament => 'New Testament';
+
+  @override
+  String get selectChapter => 'Select a chapter';
+
+  @override
+  String get chapter => 'Chapter';
+
+  @override
+  String get previousChapter => 'Previous chapter';
+
+  @override
+  String get nextChapter => 'Next chapter';
+
+  @override
+  String get searchBible => 'Search the Bible';
+
+  @override
+  String get searchBibleHint => 'Search words in this translation';
+
+  @override
+  String get searchBibleNoResults => 'No matching verses found.';
+
+  @override
+  String get searchBibleError => 'The Bible search could not be completed.';
+
+  @override
+  String get searchingBible => 'Searching this translation…';
+
+  @override
+  String get readingSettings => 'Reading settings';
+
+  @override
+  String get fontSize => 'Text size';
+
+  @override
+  String get lineSpacing => 'Line spacing';
+
+  @override
+  String get verseActions => 'Verse actions';
+
+  @override
+  String get bookmarkVerse => 'Bookmark verse';
+
+  @override
+  String get removeVerseBookmark => 'Remove bookmark';
+
+  @override
+  String get highlightVerse => 'Highlight verse';
+
+  @override
+  String get removeVerseHighlight => 'Remove highlight';
+
+  @override
+  String get personalVerseNote => 'Personal note';
+
+  @override
+  String get copyVerse => 'Copy verse';
+
+  @override
+  String get shareVerse => 'Share verse';
+
+  @override
+  String get saveNote => 'Save note';
+
+  @override
+  String get verseCopied => 'Verse copied';
+
+  @override
+  String get noteSaved => 'Note saved';
+
+  @override
+  String get bibleSyncPending =>
+      'Saved on this device; Bible data sync is pending.';
+
+  @override
+  String get latestRead => 'Continue reading';
+
+  @override
+  String get bibleMissingVerseText =>
+      'Some verse entries in this supplied dataset have no text and are omitted from this reading view.';
+
+  @override
+  String bibleAssetsUnavailable(String translation) {
+    return 'Offline Bible files for $translation are not included in this build. Add the licensed JSON files to assets/bible/$translation/ and rebuild.';
+  }
+
+  @override
   String get unableLoadBooks => 'Unable to load Bible books';
 
   @override

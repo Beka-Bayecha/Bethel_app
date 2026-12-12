@@ -279,6 +279,134 @@ class AppLocalizationsOm extends AppLocalizations {
       'Hiika Afaan Oromoo tarree qabiyyee jiru keessatti hin argamne.';
 
   @override
+  String get bibleTranslationAm2000 => 'Afaan Amaaraa — kuusaa am2000';
+
+  @override
+  String get bibleTranslationAm1954 => 'Afaan Amaaraa — kuusaa am1954';
+
+  @override
+  String get bibleTranslationOromiffa => 'Afaan Oromoo — kuusaa oromiffa';
+
+  @override
+  String get bibleKjvUnavailable =>
+      'Qabiyyeen KJV Afaan Ingilizii hin dabalamne. Yeroo qabiyyeen hayyamame jiraatu qofa ni mul’ata.';
+
+  @override
+  String get bibleLoadError =>
+      'Qabiyyee Macaafa Qulqulluu fe\'uun hin danda\'amne.';
+
+  @override
+  String get noBibleSavedVerses =>
+      'Caqasoota Macaafa Qulqulluu amma iyyuu hin olkaa\'in.';
+
+  @override
+  String get removeAnnotation => 'Odeeffannoo caqasa olkaa\'ame haqi';
+
+  @override
+  String get bookSearchHint => 'Macaafota barbaadi';
+
+  @override
+  String get noBooksFound => 'Macaafonni wal-siman hin argamne.';
+
+  @override
+  String get chapters => 'Boqonnaawwan';
+
+  @override
+  String get allBooks => 'Hunda';
+
+  @override
+  String get oldTestament => 'Kakuu Moofaa';
+
+  @override
+  String get newTestament => 'Kakuu Haaraa';
+
+  @override
+  String get selectChapter => 'Boqonnaa filadhu';
+
+  @override
+  String get chapter => 'Boqonnaa';
+
+  @override
+  String get previousChapter => 'Boqonnaa duraa';
+
+  @override
+  String get nextChapter => 'Boqonnaa itti aanu';
+
+  @override
+  String get searchBible => 'Macaafa Qulqulluu barbaadi';
+
+  @override
+  String get searchBibleHint => 'Hiika kana keessatti jechoota barbaadi';
+
+  @override
+  String get searchBibleNoResults => 'Caqasoonni wal-siman hin argamne.';
+
+  @override
+  String get searchBibleError =>
+      'Barbaacha Macaafa Qulqulluu xumuruun hin danda\'amne.';
+
+  @override
+  String get searchingBible => 'Hiika kana keessatti barbaadaa jira…';
+
+  @override
+  String get readingSettings => 'Qindaa\'ina dubbisaa';
+
+  @override
+  String get fontSize => 'Hammamtaa barruu';
+
+  @override
+  String get lineSpacing => 'Fageenya sararaa';
+
+  @override
+  String get verseActions => 'Filannoowwan caqasa';
+
+  @override
+  String get bookmarkVerse => 'Caqasa mallattoo godhi';
+
+  @override
+  String get removeVerseBookmark => 'Mallattoo haqi';
+
+  @override
+  String get highlightVerse => 'Caqasa halluu itti dabali';
+
+  @override
+  String get removeVerseHighlight => 'Halluu haqi';
+
+  @override
+  String get personalVerseNote => 'Yaadannoo dhuunfaa';
+
+  @override
+  String get copyVerse => 'Caqasa garagalchi';
+
+  @override
+  String get shareVerse => 'Caqasa qoodi';
+
+  @override
+  String get saveNote => 'Yaadannoo olkaa\'i';
+
+  @override
+  String get verseCopied => 'Caqasni garagalfameera';
+
+  @override
+  String get noteSaved => 'Yaadannoon olkaa\'ameera';
+
+  @override
+  String get bibleSyncPending =>
+      'Bilbila kana irratti kuufameera; wal-simsiisuun eeggachaa jira.';
+
+  @override
+  String get latestRead => 'Dubbisuu itti fufi';
+
+  @override
+  String get bibleMissingVerseText =>
+      'Caqasoonni kuusaa kenname keessaa tokko tokko barruu hin qaban; kanaaf dubbisa kana keessatti hin mul\'atan.';
+
+  @override
+  String bibleAssetsUnavailable(String translation) {
+    return 'Faayiloonni Macaafa Qulqulluu kan offline $translation ijaarama kana keessatti hin argaman. Faayiloota JSON hayyamaman assets/bible/$translation/ keessa galchuun irra deebi\'ii ijaari.';
+  }
+
+  @override
   String get unableLoadBooks =>
       'Kitaabota Macaafa Qulqulluu fe\'uun hin danda\'amne';
 

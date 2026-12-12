@@ -586,6 +586,246 @@ abstract class AppLocalizations {
   /// **'Hiika Afaan Oromoo was not found in the available catalog.'**
   String get oromoNotFound;
 
+  /// No description provided for @bibleTranslationAm2000.
+  ///
+  /// In en, this message translates to:
+  /// **'Amharic — am2000 dataset'**
+  String get bibleTranslationAm2000;
+
+  /// No description provided for @bibleTranslationAm1954.
+  ///
+  /// In en, this message translates to:
+  /// **'Amharic — am1954 dataset'**
+  String get bibleTranslationAm1954;
+
+  /// No description provided for @bibleTranslationOromiffa.
+  ///
+  /// In en, this message translates to:
+  /// **'Afaan Oromo — oromiffa dataset'**
+  String get bibleTranslationOromiffa;
+
+  /// No description provided for @bibleKjvUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'English KJV data is not included. It will appear only when authorized content is available.'**
+  String get bibleKjvUnavailable;
+
+  /// No description provided for @bibleLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Bible content could not be loaded.'**
+  String get bibleLoadError;
+
+  /// No description provided for @noBibleSavedVerses.
+  ///
+  /// In en, this message translates to:
+  /// **'You have not saved any Bible verses yet.'**
+  String get noBibleSavedVerses;
+
+  /// No description provided for @removeAnnotation.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove saved verse data'**
+  String get removeAnnotation;
+
+  /// No description provided for @bookSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search books'**
+  String get bookSearchHint;
+
+  /// No description provided for @noBooksFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No matching books found.'**
+  String get noBooksFound;
+
+  /// No description provided for @chapters.
+  ///
+  /// In en, this message translates to:
+  /// **'chapters'**
+  String get chapters;
+
+  /// No description provided for @allBooks.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get allBooks;
+
+  /// No description provided for @oldTestament.
+  ///
+  /// In en, this message translates to:
+  /// **'Old Testament'**
+  String get oldTestament;
+
+  /// No description provided for @newTestament.
+  ///
+  /// In en, this message translates to:
+  /// **'New Testament'**
+  String get newTestament;
+
+  /// No description provided for @selectChapter.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a chapter'**
+  String get selectChapter;
+
+  /// No description provided for @chapter.
+  ///
+  /// In en, this message translates to:
+  /// **'Chapter'**
+  String get chapter;
+
+  /// No description provided for @previousChapter.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous chapter'**
+  String get previousChapter;
+
+  /// No description provided for @nextChapter.
+  ///
+  /// In en, this message translates to:
+  /// **'Next chapter'**
+  String get nextChapter;
+
+  /// No description provided for @searchBible.
+  ///
+  /// In en, this message translates to:
+  /// **'Search the Bible'**
+  String get searchBible;
+
+  /// No description provided for @searchBibleHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search words in this translation'**
+  String get searchBibleHint;
+
+  /// No description provided for @searchBibleNoResults.
+  ///
+  /// In en, this message translates to:
+  /// **'No matching verses found.'**
+  String get searchBibleNoResults;
+
+  /// No description provided for @searchBibleError.
+  ///
+  /// In en, this message translates to:
+  /// **'The Bible search could not be completed.'**
+  String get searchBibleError;
+
+  /// No description provided for @searchingBible.
+  ///
+  /// In en, this message translates to:
+  /// **'Searching this translation…'**
+  String get searchingBible;
+
+  /// No description provided for @readingSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading settings'**
+  String get readingSettings;
+
+  /// No description provided for @fontSize.
+  ///
+  /// In en, this message translates to:
+  /// **'Text size'**
+  String get fontSize;
+
+  /// No description provided for @lineSpacing.
+  ///
+  /// In en, this message translates to:
+  /// **'Line spacing'**
+  String get lineSpacing;
+
+  /// No description provided for @verseActions.
+  ///
+  /// In en, this message translates to:
+  /// **'Verse actions'**
+  String get verseActions;
+
+  /// No description provided for @bookmarkVerse.
+  ///
+  /// In en, this message translates to:
+  /// **'Bookmark verse'**
+  String get bookmarkVerse;
+
+  /// No description provided for @removeVerseBookmark.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove bookmark'**
+  String get removeVerseBookmark;
+
+  /// No description provided for @highlightVerse.
+  ///
+  /// In en, this message translates to:
+  /// **'Highlight verse'**
+  String get highlightVerse;
+
+  /// No description provided for @removeVerseHighlight.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove highlight'**
+  String get removeVerseHighlight;
+
+  /// No description provided for @personalVerseNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Personal note'**
+  String get personalVerseNote;
+
+  /// No description provided for @copyVerse.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy verse'**
+  String get copyVerse;
+
+  /// No description provided for @shareVerse.
+  ///
+  /// In en, this message translates to:
+  /// **'Share verse'**
+  String get shareVerse;
+
+  /// No description provided for @saveNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Save note'**
+  String get saveNote;
+
+  /// No description provided for @verseCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Verse copied'**
+  String get verseCopied;
+
+  /// No description provided for @noteSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Note saved'**
+  String get noteSaved;
+
+  /// No description provided for @bibleSyncPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved on this device; Bible data sync is pending.'**
+  String get bibleSyncPending;
+
+  /// No description provided for @latestRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue reading'**
+  String get latestRead;
+
+  /// No description provided for @bibleMissingVerseText.
+  ///
+  /// In en, this message translates to:
+  /// **'Some verse entries in this supplied dataset have no text and are omitted from this reading view.'**
+  String get bibleMissingVerseText;
+
+  /// No description provided for @bibleAssetsUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline Bible files for {translation} are not included in this build. Add the licensed JSON files to assets/bible/{translation}/ and rebuild.'**
+  String bibleAssetsUnavailable(String translation);
+
   /// No description provided for @unableLoadBooks.
   ///
   /// In en, this message translates to:

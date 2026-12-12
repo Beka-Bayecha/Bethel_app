@@ -10,6 +10,7 @@ class BibleTranslation {
   final String textDirection;
   final bool isPublicDomain;
   final String? commercialUse;
+  final bool isLocalAsset;
 
   const BibleTranslation({
     required this.id,
@@ -23,7 +24,38 @@ class BibleTranslation {
     this.textDirection = 'ltr',
     this.isPublicDomain = false,
     this.commercialUse,
+    this.isLocalAsset = false,
   });
+
+  static const localTranslations = <BibleTranslation>[
+    BibleTranslation(
+      id: 'am2000',
+      name: 'Amharic — am2000',
+      languageName: 'Amharic',
+      languageCode: 'am',
+      shortName: 'am2000',
+      textDirection: 'ltr',
+      isLocalAsset: true,
+    ),
+    BibleTranslation(
+      id: 'am1954',
+      name: 'Amharic — am1954',
+      languageName: 'Amharic',
+      languageCode: 'am',
+      shortName: 'am1954',
+      textDirection: 'ltr',
+      isLocalAsset: true,
+    ),
+    BibleTranslation(
+      id: 'oromiffa',
+      name: 'Afaan Oromo — oromiffa',
+      languageName: 'Afaan Oromo',
+      languageCode: 'om',
+      shortName: 'oromiffa',
+      textDirection: 'ltr',
+      isLocalAsset: true,
+    ),
+  ];
 
   factory BibleTranslation.fromJson(Map<String, dynamic> json) {
     final license = json['license'];

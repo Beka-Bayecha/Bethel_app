@@ -34,6 +34,15 @@ migrate_working_dir/
 /build/
 /coverage/
 
+# User-provided Bible text; keep translation files local until distribution
+# rights are verified.
+assets/bible/am2000/**
+!assets/bible/am2000/.gitkeep
+assets/bible/am1954/**
+!assets/bible/am1954/.gitkeep
+assets/bible/oromiffa/**
+!assets/bible/oromiffa/.gitkeep
+
 # Symbolication related
 app.*.symbols
 

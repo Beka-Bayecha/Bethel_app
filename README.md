@@ -18,6 +18,7 @@ The Stage 1 foundation includes:
 - Guest Spiritual Growth journal with local caching, Supabase sync, goals, reading plans, activity notes, reflections, and a 30-day activity summary
 - Supabase-backed Daily Devotion, Bible Study, and Christian Living content with private reflection notes and lesson progress
 - Bookmarks & Notes for saved devotionals, a searchable Church & Events directory, and BETHEL AI chat through a secured Supabase Edge Function
+- Offline Amharic (`am2000`, `am1954`) and Afaan Oromo (`oromiffa`) Bible reading, search, verse tools, and local-first user preferences
 
 ## Run
 
@@ -48,6 +49,33 @@ learning progress and study notes are owner-restricted. The migrations include
 initial sample devotion and learning content; new content must be published
 through a trusted administrative workflow.
 
+Bible reading loads optional local JSON assets from `assets/bible`. The
+translation JSON files are intentionally excluded from source control because
+redistribution rights have not been verified. To enable offline reading,
+provide licensed files in the matching `am2000`, `am1954`, and `oromiffa`
+directories and rebuild. Without them, the Bible screens show setup guidance;
+they do not substitute or fabricate verse text. English KJV is not included.
+Bible preferences, reading history, bookmarks, highlights, and notes are stored
+locally and sync to the owner-scoped `bible_user_data` table when Supabase is
+available. Apply `20261212190000_bible_user_data.sql` for that optional cloud
+sync.
+
+A structural validation of the locally supplied archive found all three
+datasets contain 66 books, with no malformed JSON, duplicate JSON keys,
+duplicate books, book identity mismatches, or chapter/verse ordering errors.
+UTF-8 decoding also passed. Content anomalies, left unchanged:
+
+- `am2000` is missing the standard Proverbs chapters 25–31 and includes Daniel
+  13–14 and Esther 11. It has 188 gaps in verse numbering, across 19 books
+  (including Matthew, Mark, Psalms, and Revelation).
+- `am1954` contains 507 verse entries with empty text.
+- `oromiffa` contains 306 verse entries with empty text.
+
+The reader omits empty text entries; it does not invent or alter Scripture
+text. These checks cover structure, not translation accuracy. Verify all
+translation distribution rights and attribution with the rights holders before
+publishing or distributing an app containing these assets.
+
 The Bible Study and Christian Living lesson catalog is managed through
 `learning_lessons`; private lesson notes and completion state use
 `learning_progress`. Bookmarks & Notes currently manages saved devotionals and
@@ -64,11 +92,6 @@ commit it to the repository.
 
 ## Current external setup
 
-The Bible catalog is currently read from an external API; chapter reading,
-offline storage, and licensing verification are not complete. The following
-also require licensed content or backend configuration:
-
-- Bible translations and passage data
 - Cloud synchronization and notifications for guest growth data
 - An ongoing editorial workflow for daily devotional content
 - Worship media

@@ -1,89 +1,60 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../generated/l10n/app_localizations.dart';
 import '../../data/models/bible_translation.dart';
-import '../../data/repositories/bible_repository.dart';
-import '../../../../core/services/bible_api_service.dart';
+import '../../data/repositories/bible_user_data_repository.dart';
+import '../providers/bible_providers.dart';
 import 'bible_books_screen.dart';
 
-class BibleTranslationsScreen extends StatefulWidget {
+class BibleTranslationsScreen extends ConsumerStatefulWidget {
   const BibleTranslationsScreen({super.key});
 
   @override
-  State<BibleTranslationsScreen> createState() =>
+  ConsumerState<BibleTranslationsScreen> createState() =>
       _BibleTranslationsScreenState();
 }
 
-class _BibleTranslationsScreenState extends State<BibleTranslationsScreen> {
-  late final BibleRepository _repository;
+class _BibleTranslationsScreenState
+    extends ConsumerState<BibleTranslationsScreen> {
   late Future<List<BibleTranslation>> _translationsFuture;
 
   @override
   void initState() {
     super.initState();
-    _repository = BibleRepository(BibleApiService());
-    _translationsFuture = _repository.getTranslations();
+    _translationsFuture = ref.read(bibleRepositoryProvider).getTranslations();
   }
 
-  bool _matches(BibleTranslation translation, List<String> terms) {
-    final searchable =
-        '${translation.name} ${translation.id} '
-                '${translation.shortName ?? ''} '
-                '${translation.languageName} '
-                '${translation.languageCode}'
-            .toLowerCase();
-
-    return terms.any((term) => searchable.contains(term.toLowerCase()));
+  String _translationName(AppLocalizations l10n, BibleTranslation translation) {
+    return switch (translation.id) {
+      'am2000' => l10n.bibleTranslationAm2000,
+      'am1954' => l10n.bibleTranslationAm1954,
+      'oromiffa' => l10n.bibleTranslationOromiffa,
+      _ => translation.name,
+    };
   }
 
-  BibleTranslation? _findTranslation(
-    List<BibleTranslation> translations,
-    List<String> terms,
-  ) {
-    for (final translation in translations) {
-      if (_matches(translation, terms)) {
-        return translation;
-      }
+  Future<void> _openTranslation(BibleTranslation translation) async {
+    try {
+      await ref.read(bibleUserDataProvider.future);
+      await ref
+          .read(bibleUserDataProvider.notifier)
+          .setTranslation(translation.id);
+    } on BibleUserDataException catch (error) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(error.message)));
+      if (!error.locallySaved) return;
+    } on Exception catch (error) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(error.toString())));
+      return;
     }
-    return null;
-  }
-
-  void _retryLoading() {
-    setState(() {
-      _translationsFuture = _repository.getTranslations();
-    });
-  }
-
-  Widget _sectionTitle(String title) {
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(4, 20, 4, 10),
-      child: Text(
-        title,
-        style: Theme.of(context).textTheme.titleMedium
-            ?.copyWith(fontWeight: FontWeight.w800),
-      ),
-    );
-  }
-
-  Widget _translationTile(
-    BibleTranslation translation, {
-    String? displayName,
-    String? subtitle,
-  }) {
-    return Card(
-      margin: const EdgeInsets.only(bottom: 10),
-      child: ListTile(
-        leading: const CircleAvatar(child: Icon(Icons.menu_book_rounded)),
-        title: Text(displayName ?? translation.name),
-        subtitle: Text(subtitle ?? translation.languageName),
-        trailing: const Icon(Icons.arrow_forward_ios_rounded, size: 16),
-        onTap: () {
-          Navigator.of(context).push(
-            MaterialPageRoute(
-              builder: (_) => BibleBooksScreen(translation: translation),
-            ),
-          );
-        },
+    if (!mounted) return;
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => BibleBooksScreen(translation: translation),
       ),
     );
   }
@@ -91,6 +62,7 @@ class _BibleTranslationsScreenState extends State<BibleTranslationsScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final userData = ref.watch(bibleUserDataProvider).asData?.value;
 
     return Scaffold(
       appBar: AppBar(title: Text(l10n.chooseBible), centerTitle: true),
@@ -100,107 +72,104 @@ class _BibleTranslationsScreenState extends State<BibleTranslationsScreen> {
           if (snapshot.connectionState == ConnectionState.waiting) {
             return const Center(child: CircularProgressIndicator());
           }
-
           if (snapshot.hasError) {
             return Center(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  const Icon(Icons.wifi_off_rounded, size: 48),
-                  const SizedBox(height: 16),
-                  Text(l10n.unableLoadTranslations),
-                  const SizedBox(height: 12),
-                  ElevatedButton(
-                    onPressed: _retryLoading,
-                    child: Text(l10n.tryAgain),
-                  ),
-                ],
+              child: Padding(
+                padding: const EdgeInsets.all(24),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const Icon(Icons.error_outline_rounded, size: 44),
+                    const SizedBox(height: 12),
+                    Text(
+                      '${l10n.unableLoadTranslations}\n${snapshot.error}',
+                      textAlign: TextAlign.center,
+                    ),
+                    const SizedBox(height: 12),
+                    OutlinedButton(
+                      onPressed: () => setState(
+                        () => _translationsFuture = ref
+                            .read(bibleRepositoryProvider)
+                            .getTranslations(),
+                      ),
+                      child: Text(l10n.tryAgain),
+                    ),
+                  ],
+                ),
               ),
             );
           }
 
-          final allTranslations = snapshot.data ?? [];
-
-          // Preferred editions.
-          final kjv = _findTranslation(allTranslations, [
-            'king james version',
-            'king james',
-            'kjv',
-          ]);
-
-          final amharic = _findTranslation(allTranslations, ['አዲሱ መደበኛ ትርጉም']);
-
-          final oromo = _findTranslation(allTranslations, [
-            'macaafa qulqulluu',
-          ]);
-
-          // Keep the preferred editions out of More Languages.
-          final preferredIds = {
-            if (kjv != null) kjv.id,
-            if (amharic != null) amharic.id,
-            if (oromo != null) oromo.id,
-          };
-
-          final others =
-              allTranslations
-                  .where(
-                    (translation) => !preferredIds.contains(translation.id),
-                  )
-                  .toList()
-                ..sort((a, b) {
-                  final languageComparison = a.languageName
-                      .toLowerCase()
-                      .compareTo(b.languageName.toLowerCase());
-
-                  if (languageComparison != 0) {
-                    return languageComparison;
-                  }
-
-                  return a.name.toLowerCase().compareTo(b.name.toLowerCase());
-                });
-
+          final translations = snapshot.data ?? const <BibleTranslation>[];
           return ListView(
-            padding: const EdgeInsets.all(16),
+            padding: const EdgeInsets.fromLTRB(20, 12, 20, 28),
             children: [
-              _sectionTitle(l10n.yourBibles),
-
-              _sectionTitle(l10n.english),
-              if (kjv != null)
-                _translationTile(
-                  kjv,
-                  displayName: 'King James Version (KJV)',
-                  subtitle: l10n.english,
-                )
-              else
-                Text(l10n.kjvNotFound),
-
-              _sectionTitle(l10n.amharicSection),
-              if (amharic != null)
-                _translationTile(
-                  amharic,
-                  displayName: 'አዲሱ መደበኛ ትርጉም',
-                  subtitle: l10n.amharic,
-                )
-              else
-                Text(l10n.amharicNotFound),
-
-              _sectionTitle(l10n.afaanOromo),
-              if (oromo != null)
-                _translationTile(
-                  oromo,
-                  displayName: 'Hiika Afaan Oromoo',
-                  subtitle: l10n.afaanOromo,
-                )
-              else
-                Text(l10n.oromoNotFound),
-
-              if (others.isNotEmpty) ...[
-                _sectionTitle(l10n.moreLanguages),
-                for (final translation in others) _translationTile(translation),
-              ],
+              Text(
+                l10n.yourBibles,
+                style: Theme.of(context).textTheme.titleLarge
+                    ?.copyWith(fontWeight: FontWeight.w800),
+              ),
+              const SizedBox(height: 12),
+              for (final translation in translations)
+                _TranslationCard(
+                  translation: translation,
+                  displayName: _translationName(l10n, translation),
+                  isSelected: userData?.selectedTranslationId == translation.id,
+                  onTap: () => _openTranslation(translation),
+                ),
+              const SizedBox(height: 12),
+              Card(
+                child: ListTile(
+                  leading: const CircleAvatar(
+                    child: Icon(Icons.info_outline_rounded),
+                  ),
+                  title: Text(l10n.english),
+                  subtitle: Text(l10n.bibleKjvUnavailable),
+                ),
+              ),
             ],
           );
         },
+      ),
+    );
+  }
+}
+
+class _TranslationCard extends StatelessWidget {
+  const _TranslationCard({
+    required this.translation,
+    required this.displayName,
+    required this.isSelected,
+    required this.onTap,
+  });
+
+  final BibleTranslation translation;
+  final String displayName;
+  final bool isSelected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return Card(
+      clipBehavior: Clip.antiAlias,
+      margin: const EdgeInsets.only(bottom: 10),
+      child: ListTile(
+        onTap: onTap,
+        contentPadding: const EdgeInsets.symmetric(horizontal: 18, vertical: 8),
+        leading: CircleAvatar(
+          backgroundColor: scheme.primaryContainer,
+          child: Icon(Icons.menu_book_rounded, color: scheme.primary),
+        ),
+        title: Text(
+          displayName,
+          style: const TextStyle(fontWeight: FontWeight.w800),
+        ),
+        subtitle: Text(translation.languageName),
+        trailing: Icon(
+          isSelected ? Icons.check_circle_rounded : Icons.arrow_forward_rounded,
+          color: isSelected ? scheme.primary : scheme.onSurfaceVariant,
+        ),
       ),
     );
   }
