@@ -57,10 +57,21 @@ class BethelAppBar extends StatelessWidget implements PreferredSizeWidget {
               ],
             ),
           ),
-          IconButton(
-            tooltip: l10n.more,
-            onPressed: () => context.push('/more'),
-            icon: const Icon(Icons.grid_view_rounded),
+          Tooltip(
+            message: l10n.more,
+            child: FilledButton.tonalIcon(
+              onPressed: () => context.push('/more'),
+              icon: const Icon(Icons.grid_view_rounded, size: 18),
+              label: Text(
+                l10n.more,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
+              style: FilledButton.styleFrom(
+                minimumSize: const Size(0, 48),
+                padding: const EdgeInsets.symmetric(horizontal: 14),
+              ),
+            ),
           ),
         ],
       ),
