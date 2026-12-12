@@ -67,6 +67,79 @@ class GrowthJournalEntry {
   };
 }
 
+class GrowthReading {
+  const GrowthReading({
+    required this.id,
+    required this.reference,
+    this.isCompleted = false,
+  });
+
+  final String id;
+  final String reference;
+  final bool isCompleted;
+
+  GrowthReading copyWith({bool? isCompleted}) {
+    return GrowthReading(
+      id: id,
+      reference: reference,
+      isCompleted: isCompleted ?? this.isCompleted,
+    );
+  }
+
+  factory GrowthReading.fromJson(Map<String, dynamic> json) {
+    return GrowthReading(
+      id: json['id'] as String,
+      reference: json['reference'] as String,
+      isCompleted: json['isCompleted'] as bool,
+    );
+  }
+
+  Map<String, dynamic> toJson() => {
+    'id': id,
+    'reference': reference,
+    'isCompleted': isCompleted,
+  };
+}
+
+class GrowthReadingPlan {
+  GrowthReadingPlan({
+    required this.id,
+    required this.title,
+    required List<GrowthReading> readings,
+  }) : readings = List.unmodifiable(readings);
+
+  final String id;
+  final String title;
+  final List<GrowthReading> readings;
+
+  GrowthReadingPlan copyWith({List<GrowthReading>? readings}) {
+    return GrowthReadingPlan(
+      id: id,
+      title: title,
+      readings: readings ?? this.readings,
+    );
+  }
+
+  factory GrowthReadingPlan.fromJson(Map<String, dynamic> json) {
+    return GrowthReadingPlan(
+      id: json['id'] as String,
+      title: json['title'] as String,
+      readings: (json['readings'] as List<dynamic>)
+          .map(
+            (value) =>
+                GrowthReading.fromJson(Map<String, dynamic>.from(value as Map)),
+          )
+          .toList(),
+    );
+  }
+
+  Map<String, dynamic> toJson() => {
+    'id': id,
+    'title': title,
+    'readings': readings.map((reading) => reading.toJson()).toList(),
+  };
+}
+
 class GrowthDay {
   GrowthDay({required this.dateKey, required Set<GrowthActivity> activities})
     : activities = Set.unmodifiable(activities);
@@ -95,31 +168,37 @@ class GrowthData {
   GrowthData({
     required List<GrowthGoal> goals,
     required List<GrowthJournalEntry> journalEntries,
+    List<GrowthReadingPlan> readingPlans = const [],
     required List<GrowthDay> days,
   }) : goals = List.unmodifiable(goals),
        journalEntries = List.unmodifiable(journalEntries),
+       readingPlans = List.unmodifiable(readingPlans),
        days = List.unmodifiable(days);
 
   factory GrowthData.empty() {
     return GrowthData(
       goals: const [],
       journalEntries: const [],
+      readingPlans: const [],
       days: const [],
     );
   }
 
   final List<GrowthGoal> goals;
   final List<GrowthJournalEntry> journalEntries;
+  final List<GrowthReadingPlan> readingPlans;
   final List<GrowthDay> days;
 
   GrowthData copyWith({
     List<GrowthGoal>? goals,
     List<GrowthJournalEntry>? journalEntries,
+    List<GrowthReadingPlan>? readingPlans,
     List<GrowthDay>? days,
   }) {
     return GrowthData(
       goals: goals ?? this.goals,
       journalEntries: journalEntries ?? this.journalEntries,
+      readingPlans: readingPlans ?? this.readingPlans,
       days: days ?? this.days,
     );
   }
@@ -143,6 +222,13 @@ class GrowthData {
             ),
           )
           .toList(),
+      readingPlans: (json['readingPlans'] as List<dynamic>? ?? [])
+          .map(
+            (value) => GrowthReadingPlan.fromJson(
+              Map<String, dynamic>.from(value as Map),
+            ),
+          )
+          .toList(),
       days: (json['days'] as List<dynamic>)
           .map(
             (value) =>
@@ -156,6 +242,7 @@ class GrowthData {
     'version': 1,
     'goals': goals.map((goal) => goal.toJson()).toList(),
     'journalEntries': journalEntries.map((entry) => entry.toJson()).toList(),
+    'readingPlans': readingPlans.map((plan) => plan.toJson()).toList(),
     'days': days.map((day) => day.toJson()).toList(),
   };
 }

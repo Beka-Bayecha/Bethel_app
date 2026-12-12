@@ -84,6 +84,41 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noActivityRecorded => 'You have not recorded any activities yet.';
 
   @override
+  String get activitySummaryTitle => '30-day activity summary';
+
+  @override
+  String activityDaysSummary(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'You logged activity on $days days in the past 30 days.',
+      one: 'You logged activity on 1 day in the past 30 days.',
+      zero: 'No activity logged in the past 30 days.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get readingPlanReferenceNotice =>
+      'Plans store passage references only; Bible text is not included.';
+
+  @override
+  String get addReadingPlan => 'Add plan';
+
+  @override
+  String get readingPlanTitle => 'Plan name';
+
+  @override
+  String get passageReference => 'Passage or reference';
+
+  @override
+  String get noReadingPlansYet =>
+      'Create a plan from passages you want to study.';
+
+  @override
+  String get addReading => 'Add reading';
+
+  @override
   String get scriptureReading => 'Scripture reading';
 
   @override

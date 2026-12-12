@@ -24,6 +24,21 @@
   "todaysRhythms": "የዛሬ መንፈሳዊ ልምዶች",
   "recentActivity": "የቅርብ ጊዜ እንቅስቃሴ",
   "noActivityRecorded": "እስካሁን ምንም እንቅስቃሴ አልመዘገቡም።",
+  "activitySummaryTitle": "የ30 ቀናት እንቅስቃሴ ማጠቃለያ",
+  "activityDaysSummary": "{days, plural, =0{ባለፉት 30 ቀናት ምንም እንቅስቃሴ አልተመዘገበም።} =1{ባለፉት 30 ቀናት በ1 ቀን እንቅስቃሴ መዝግበዋል።} other{ባለፉት 30 ቀናት በ{days} ቀናት እንቅስቃሴ መዝግበዋል።}}",
+  "@activityDaysSummary": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "readingPlanReferenceNotice": "ዕቅዶች የመጽሐፍ ቅዱስ ምዕራፍ ማጣቀሻዎችን ብቻ ይይዛሉ፤ የቅዱስ ቃሉ ጽሑፍ አይካተትም።",
+  "addReadingPlan": "ዕቅድ ጨምር",
+  "readingPlanTitle": "የዕቅዱ ስም",
+  "passageReference": "የቅዱስ ቃል ምዕራፍ ማጣቀሻ",
+  "noReadingPlansYet": "ለማጥናት ከሚፈልጉት ምዕራፎች ዕቅድ ይፍጠሩ።",
+  "addReading": "ንባብ ጨምር",
   "scriptureReading": "ቅዱስ ቃል ማንበብ",
   "prayerTime": "ጸሎት",
   "learningTime": "ትምህርት",

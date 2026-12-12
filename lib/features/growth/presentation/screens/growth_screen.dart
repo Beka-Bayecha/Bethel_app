@@ -83,6 +83,28 @@ class _GrowthContent extends ConsumerWidget {
         const SizedBox(height: 12),
         _sectionTitle(
           context,
+          l10n.readingPlans,
+          action: TextButton.icon(
+            onPressed: () => _addReadingPlan(context, ref),
+            icon: const Icon(Icons.add),
+            label: Text(l10n.addReadingPlan),
+          ),
+        ),
+        Card(
+          child: ListTile(
+            leading: const Icon(Icons.menu_book_outlined),
+            title: Text(l10n.readingPlanReferenceNotice),
+          ),
+        ),
+        const SizedBox(height: 8),
+        if (data.readingPlans.isEmpty)
+          _emptyCard(l10n.noReadingPlansYet)
+        else
+          for (final plan in data.readingPlans)
+            _readingPlanTile(context, ref, plan),
+        const SizedBox(height: 12),
+        _sectionTitle(
+          context,
           l10n.reflectionJournal,
           action: TextButton.icon(
             onPressed: () => _addReflection(context, ref),
@@ -96,17 +118,45 @@ class _GrowthContent extends ConsumerWidget {
           for (final entry in data.journalEntries)
             _journalTile(context, ref, entry),
         const SizedBox(height: 12),
-        _sectionTitle(context, l10n.recentActivity),
-        if (data.days.isEmpty)
-          _emptyCard(l10n.noActivityRecorded)
-        else
-          for (final day in data.days.take(7)) _dayTile(context, day),
+        _sectionTitle(context, l10n.activitySummaryTitle),
+        _activityReport(context, data),
         const SizedBox(height: 12),
         Text(
           l10n.growthProgressNotice,
           style: Theme.of(context).textTheme.bodySmall,
           textAlign: TextAlign.center,
         ),
+      ],
+    );
+  }
+
+  Widget _activityReport(BuildContext context, GrowthData data) {
+    final today = growthDateKey(DateTime.now());
+    final startDate = growthDateKey(
+      DateTime.now().subtract(const Duration(days: 29)),
+    );
+    final days =
+        data.days
+            .where(
+              (day) =>
+                  day.dateKey.compareTo(startDate) >= 0 &&
+                  day.dateKey.compareTo(today) <= 0,
+            )
+            .toList()
+          ..sort((a, b) => b.dateKey.compareTo(a.dateKey));
+
+    return Column(
+      children: [
+        Card(
+          child: ListTile(
+            leading: const Icon(Icons.event_available_outlined),
+            title: Text(l10n.activityDaysSummary(days.length)),
+          ),
+        ),
+        if (days.isEmpty)
+          _emptyCard(l10n.noActivityRecorded)
+        else
+          for (final day in days) _dayTile(context, day),
       ],
     );
   }
@@ -180,6 +230,80 @@ class _GrowthContent extends ConsumerWidget {
             );
           },
           icon: const Icon(Icons.delete_outline),
+        ),
+      ),
+    );
+  }
+
+  Widget _readingPlanTile(
+    BuildContext context,
+    WidgetRef ref,
+    GrowthReadingPlan plan,
+  ) {
+    return Card(
+      margin: const EdgeInsets.only(bottom: 8),
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(12, 8, 8, 8),
+        child: Column(
+          children: [
+            ListTile(
+              contentPadding: EdgeInsets.zero,
+              title: Text(
+                plan.title,
+                style: Theme.of(context).textTheme.titleSmall
+                    ?.copyWith(fontWeight: FontWeight.w700),
+              ),
+              trailing: IconButton(
+                tooltip: l10n.delete,
+                onPressed: () async {
+                  final confirmed = await _confirmDelete(context);
+                  if (!confirmed || !context.mounted) return;
+                  await _runAction(
+                    context,
+                    () => ref
+                        .read(growthProvider.notifier)
+                        .deleteReadingPlan(plan.id),
+                  );
+                },
+                icon: const Icon(Icons.delete_outline),
+              ),
+            ),
+            for (final reading in plan.readings)
+              CheckboxListTile(
+                dense: true,
+                contentPadding: EdgeInsets.zero,
+                value: reading.isCompleted,
+                title: Text(reading.reference),
+                onChanged: (_) => _runAction(
+                  context,
+                  () => ref
+                      .read(growthProvider.notifier)
+                      .toggleReading(plan.id, reading.id),
+                ),
+                secondary: IconButton(
+                  tooltip: l10n.delete,
+                  onPressed: () async {
+                    final confirmed = await _confirmDelete(context);
+                    if (!confirmed || !context.mounted) return;
+                    await _runAction(
+                      context,
+                      () => ref
+                          .read(growthProvider.notifier)
+                          .deleteReading(plan.id, reading.id),
+                    );
+                  },
+                  icon: const Icon(Icons.remove_circle_outline),
+                ),
+              ),
+            Align(
+              alignment: AlignmentDirectional.centerEnd,
+              child: TextButton.icon(
+                onPressed: () => _addReading(context, ref, plan),
+                icon: const Icon(Icons.add),
+                label: Text(l10n.addReading),
+              ),
+            ),
+          ],
         ),
       ),
     );
@@ -274,6 +398,44 @@ class _GrowthContent extends ConsumerWidget {
     await _runAction(
       context,
       () => ref.read(growthProvider.notifier).addGoal(title),
+    );
+  }
+
+  Future<void> _addReadingPlan(BuildContext context, WidgetRef ref) async {
+    final plan = await showDialog<(String, String)>(
+      context: context,
+      builder: (context) => _ReadingPlanDialog(
+        title: l10n.addReadingPlan,
+        planLabel: l10n.readingPlanTitle,
+        referenceLabel: l10n.passageReference,
+        saveLabel: l10n.save,
+        cancelLabel: l10n.cancel,
+      ),
+    );
+    if (plan == null || !context.mounted) return;
+
+    await _runAction(
+      context,
+      () => ref.read(growthProvider.notifier).addReadingPlan(plan.$1, plan.$2),
+    );
+  }
+
+  Future<void> _addReading(
+    BuildContext context,
+    WidgetRef ref,
+    GrowthReadingPlan plan,
+  ) async {
+    final reference = await _showTextDialog(
+      context,
+      title: l10n.addReading,
+      label: l10n.passageReference,
+      multiline: false,
+    );
+    if (reference == null || !context.mounted) return;
+
+    await _runAction(
+      context,
+      () => ref.read(growthProvider.notifier).addReading(plan.id, reference),
     );
   }
 
@@ -398,6 +560,85 @@ class _TextEntryDialogState extends State<_TextEntryDialog> {
           onPressed: _controller.text.trim().isEmpty
               ? null
               : () => Navigator.pop(context, _controller.text.trim()),
+          child: Text(widget.saveLabel),
+        ),
+      ],
+    );
+  }
+}
+
+class _ReadingPlanDialog extends StatefulWidget {
+  const _ReadingPlanDialog({
+    required this.title,
+    required this.planLabel,
+    required this.referenceLabel,
+    required this.saveLabel,
+    required this.cancelLabel,
+  });
+
+  final String title;
+  final String planLabel;
+  final String referenceLabel;
+  final String saveLabel;
+  final String cancelLabel;
+
+  @override
+  State<_ReadingPlanDialog> createState() => _ReadingPlanDialogState();
+}
+
+class _ReadingPlanDialogState extends State<_ReadingPlanDialog> {
+  late final TextEditingController _planController;
+  late final TextEditingController _referenceController;
+
+  @override
+  void initState() {
+    super.initState();
+    _planController = TextEditingController();
+    _referenceController = TextEditingController();
+  }
+
+  @override
+  void dispose() {
+    _planController.dispose();
+    _referenceController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AlertDialog(
+      title: Text(widget.title),
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          TextField(
+            controller: _planController,
+            autofocus: true,
+            decoration: InputDecoration(labelText: widget.planLabel),
+            onChanged: (_) => setState(() {}),
+          ),
+          const SizedBox(height: 12),
+          TextField(
+            controller: _referenceController,
+            decoration: InputDecoration(labelText: widget.referenceLabel),
+            onChanged: (_) => setState(() {}),
+          ),
+        ],
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(context),
+          child: Text(widget.cancelLabel),
+        ),
+        FilledButton(
+          onPressed:
+              _planController.text.trim().isEmpty ||
+                  _referenceController.text.trim().isEmpty
+              ? null
+              : () => Navigator.pop(context, (
+                  _planController.text.trim(),
+                  _referenceController.text.trim(),
+                )),
           child: Text(widget.saveLabel),
         ),
       ],

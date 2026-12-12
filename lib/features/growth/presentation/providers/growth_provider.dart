@@ -51,6 +51,92 @@ class GrowthController extends AsyncNotifier<GrowthData> {
     );
   }
 
+  Future<void> addReadingPlan(String title, String firstReference) async {
+    final trimmedTitle = title.trim();
+    final trimmedReference = firstReference.trim();
+    if (trimmedTitle.isEmpty || trimmedReference.isEmpty) {
+      throw ArgumentError('A plan name and passage reference are required');
+    }
+
+    final id = DateTime.now().toUtc().microsecondsSinceEpoch.toString();
+    final plan = GrowthReadingPlan(
+      id: 'plan-$id',
+      title: trimmedTitle,
+      readings: [GrowthReading(id: 'reading-$id', reference: trimmedReference)],
+    );
+    final data = state.requireValue;
+    await _save(data.copyWith(readingPlans: [plan, ...data.readingPlans]));
+  }
+
+  Future<void> addReading(String planId, String reference) async {
+    final trimmedReference = reference.trim();
+    if (trimmedReference.isEmpty) {
+      throw ArgumentError.value(
+        reference,
+        'reference',
+        'Passage reference cannot be empty',
+      );
+    }
+
+    final id = DateTime.now().toUtc().microsecondsSinceEpoch.toString();
+    final data = state.requireValue;
+    await _save(
+      _updatePlan(
+        data,
+        planId,
+        (plan) => plan.copyWith(
+          readings: [
+            GrowthReading(id: 'reading-$id', reference: trimmedReference),
+            ...plan.readings,
+          ],
+        ),
+      ),
+    );
+  }
+
+  Future<void> toggleReading(String planId, String readingId) async {
+    final data = state.requireValue;
+    await _save(
+      _updatePlan(
+        data,
+        planId,
+        (plan) => plan.copyWith(
+          readings: plan.readings
+              .map(
+                (reading) => reading.id == readingId
+                    ? reading.copyWith(isCompleted: !reading.isCompleted)
+                    : reading,
+              )
+              .toList(),
+        ),
+      ),
+    );
+  }
+
+  Future<void> deleteReading(String planId, String readingId) async {
+    final data = state.requireValue;
+    await _save(
+      _updatePlan(
+        data,
+        planId,
+        (plan) => plan.copyWith(
+          readings: plan.readings
+              .where((reading) => reading.id != readingId)
+              .toList(),
+        ),
+      ),
+    );
+  }
+
+  Future<void> deleteReadingPlan(String id) async {
+    final data = state.requireValue;
+    await _save(
+      data.copyWith(
+        readingPlans: data.readingPlans.where((plan) => plan.id != id).toList(),
+      ),
+    );
+  }
+
   Future<void> addJournalEntry(String text) async {
     final trimmedText = text.trim();
     if (trimmedText.isEmpty) {
@@ -104,5 +190,20 @@ class GrowthController extends AsyncNotifier<GrowthData> {
   Future<void> _save(GrowthData data) async {
     await _repository.save(data);
     state = AsyncData(data);
+  }
+
+  GrowthData _updatePlan(
+    GrowthData data,
+    String id,
+    GrowthReadingPlan Function(GrowthReadingPlan plan) update,
+  ) {
+    final index = data.readingPlans.indexWhere((plan) => plan.id == id);
+    if (index < 0) {
+      throw ArgumentError.value(id, 'id', 'Reading plan was not found');
+    }
+
+    final plans = [...data.readingPlans];
+    plans[index] = update(plans[index]);
+    return data.copyWith(readingPlans: plans);
   }
 }

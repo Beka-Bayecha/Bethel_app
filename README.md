@@ -15,7 +15,7 @@ The Stage 1 foundation includes:
 - Optional Supabase initialization
 - Generated English, Amharic, and Afaan Oromo resources (`lib/l10n`)
 - Persisted language selection and localized primary navigation
-- Guest Spiritual Growth journal with on-device goals, activity notes, and reflections
+- Guest Spiritual Growth journal with on-device goals, reading plans, activity notes, reflections, and a 30-day activity summary
 
 ## Run
 

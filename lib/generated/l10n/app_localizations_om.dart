@@ -84,6 +84,41 @@ class AppLocalizationsOm extends AppLocalizations {
   String get noActivityRecorded => 'Hanga ammaatti sochii hin galmeessine.';
 
   @override
+  String get activitySummaryTitle => 'Cuunfaa sochii guyyaa 30';
+
+  @override
+  String activityDaysSummary(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Guyyaa 30 darban keessaa guyyaa $days sochii galmeessite.',
+      one: 'Guyyaa 30 darban keessaa guyyaa 1 sochii galmeessite.',
+      zero: 'Guyyaa 30 darban keessatti sochiin hin galmoofne.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get readingPlanReferenceNotice =>
+      'Karoora keessatti wabii kutaa Caaffata Qulqullaa\'oo qofa galmeessina; barruun hin dabalamu.';
+
+  @override
+  String get addReadingPlan => 'Karoora dabali';
+
+  @override
+  String get readingPlanTitle => 'Maqaa karooraa';
+
+  @override
+  String get passageReference => 'Wabii Caaffata Qulqullaa\'oo';
+
+  @override
+  String get noReadingPlansYet =>
+      'Kutaalee qo\'achuu barbaaddu irraa karoora uumi.';
+
+  @override
+  String get addReading => 'Dubbisa dabali';
+
+  @override
   String get scriptureReading => 'Caaffata Qulqullaa\'oo dubbisuu';
 
   @override

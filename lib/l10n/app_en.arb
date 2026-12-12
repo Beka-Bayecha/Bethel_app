@@ -24,6 +24,21 @@
   "todaysRhythms": "Today's rhythms",
   "recentActivity": "Recent activity",
   "noActivityRecorded": "You have not recorded any activities yet.",
+  "activitySummaryTitle": "30-day activity summary",
+  "activityDaysSummary": "{days, plural, =0{No activity logged in the past 30 days.} =1{You logged activity on 1 day in the past 30 days.} other{You logged activity on {days} days in the past 30 days.}}",
+  "@activityDaysSummary": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "readingPlanReferenceNotice": "Plans store passage references only; Bible text is not included.",
+  "addReadingPlan": "Add plan",
+  "readingPlanTitle": "Plan name",
+  "passageReference": "Passage or reference",
+  "noReadingPlansYet": "Create a plan from passages you want to study.",
+  "addReading": "Add reading",
   "scriptureReading": "Scripture reading",
   "prayerTime": "Prayer",
   "learningTime": "Learning",

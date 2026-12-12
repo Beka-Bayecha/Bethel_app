@@ -83,6 +83,40 @@ class AppLocalizationsAm extends AppLocalizations {
   String get noActivityRecorded => 'እስካሁን ምንም እንቅስቃሴ አልመዘገቡም።';
 
   @override
+  String get activitySummaryTitle => 'የ30 ቀናት እንቅስቃሴ ማጠቃለያ';
+
+  @override
+  String activityDaysSummary(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'ባለፉት 30 ቀናት በ$days ቀናት እንቅስቃሴ መዝግበዋል።',
+      one: 'ባለፉት 30 ቀናት በ1 ቀን እንቅስቃሴ መዝግበዋል።',
+      zero: 'ባለፉት 30 ቀናት ምንም እንቅስቃሴ አልተመዘገበም።',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get readingPlanReferenceNotice =>
+      'ዕቅዶች የመጽሐፍ ቅዱስ ምዕራፍ ማጣቀሻዎችን ብቻ ይይዛሉ፤ የቅዱስ ቃሉ ጽሑፍ አይካተትም።';
+
+  @override
+  String get addReadingPlan => 'ዕቅድ ጨምር';
+
+  @override
+  String get readingPlanTitle => 'የዕቅዱ ስም';
+
+  @override
+  String get passageReference => 'የቅዱስ ቃል ምዕራፍ ማጣቀሻ';
+
+  @override
+  String get noReadingPlansYet => 'ለማጥናት ከሚፈልጉት ምዕራፎች ዕቅድ ይፍጠሩ።';
+
+  @override
+  String get addReading => 'ንባብ ጨምር';
+
+  @override
   String get scriptureReading => 'ቅዱስ ቃል ማንበብ';
 
   @override

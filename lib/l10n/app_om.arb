@@ -24,6 +24,21 @@
   "todaysRhythms": "Amaloota har'aa",
   "recentActivity": "Sochii dhiheenyaa",
   "noActivityRecorded": "Hanga ammaatti sochii hin galmeessine.",
+  "activitySummaryTitle": "Cuunfaa sochii guyyaa 30",
+  "activityDaysSummary": "{days, plural, =0{Guyyaa 30 darban keessatti sochiin hin galmoofne.} =1{Guyyaa 30 darban keessaa guyyaa 1 sochii galmeessite.} other{Guyyaa 30 darban keessaa guyyaa {days} sochii galmeessite.}}",
+  "@activityDaysSummary": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "readingPlanReferenceNotice": "Karoora keessatti wabii kutaa Caaffata Qulqullaa'oo qofa galmeessina; barruun hin dabalamu.",
+  "addReadingPlan": "Karoora dabali",
+  "readingPlanTitle": "Maqaa karooraa",
+  "passageReference": "Wabii Caaffata Qulqullaa'oo",
+  "noReadingPlansYet": "Kutaalee qo'achuu barbaaddu irraa karoora uumi.",
+  "addReading": "Dubbisa dabali",
   "scriptureReading": "Caaffata Qulqullaa'oo dubbisuu",
   "prayerTime": "Kadhannaa",
   "learningTime": "Barnoota",

@@ -244,6 +244,54 @@ abstract class AppLocalizations {
   /// **'You have not recorded any activities yet.'**
   String get noActivityRecorded;
 
+  /// No description provided for @activitySummaryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'30-day activity summary'**
+  String get activitySummaryTitle;
+
+  /// No description provided for @activityDaysSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =0{No activity logged in the past 30 days.} =1{You logged activity on 1 day in the past 30 days.} other{You logged activity on {days} days in the past 30 days.}}'**
+  String activityDaysSummary(int days);
+
+  /// No description provided for @readingPlanReferenceNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Plans store passage references only; Bible text is not included.'**
+  String get readingPlanReferenceNotice;
+
+  /// No description provided for @addReadingPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Add plan'**
+  String get addReadingPlan;
+
+  /// No description provided for @readingPlanTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan name'**
+  String get readingPlanTitle;
+
+  /// No description provided for @passageReference.
+  ///
+  /// In en, this message translates to:
+  /// **'Passage or reference'**
+  String get passageReference;
+
+  /// No description provided for @noReadingPlansYet.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a plan from passages you want to study.'**
+  String get noReadingPlansYet;
+
+  /// No description provided for @addReading.
+  ///
+  /// In en, this message translates to:
+  /// **'Add reading'**
+  String get addReading;
+
   /// No description provided for @scriptureReading.
   ///
   /// In en, this message translates to:
